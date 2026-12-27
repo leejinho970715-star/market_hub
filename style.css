@@ -33,3 +33,12 @@ dialog{border:0;color:inherit;width:min(92vw,550px);padding:24px;border-radius:2
 #report p b{margin-bottom:3px}
 .messages{position:relative}.messages b{display:flex;align-items:center;gap:6px}.messages img{width:42px}
 @media(max-width:500px){#agents{gap:4px}#agents button{border-radius:12px;font-size:14px}#agents img{width:100%}}
+.connect{background:#f3efff;padding:12px 14px;border-radius:16px;margin-bottom:10px}
+.connect div{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px}
+.connect button{background:#6734dd;color:white;border-radius:18px;padding:9px 12px;font-size:14px}
+.connect small{display:block;color:#58536a;line-height:1.45;margin-top:8px;font-size:14px}
+button:disabled{opacity:.55;cursor:wait}
+#back{margin:12px}dialog a{color:#5f30c5;text-decoration:underline}
+nav .logo{background:#fff}
+@media(max-width:700px){.brand::before{content:"";display:inline-block;width:29px;height:29px;background:url(assets/hub.svg) center/contain no-repeat;vertical-align:middle;margin-right:5px}.brand{font-size:20px}}
+@media(max-width:360px){.brand{font-size:17px}.brand::before{width:24px;margin-right:2px}#export{padding:10px 7px}}
