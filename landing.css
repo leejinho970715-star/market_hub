@@ -39,3 +39,55 @@ footer>.credits+*{flex-shrink:0}
 .garden-flower{z-index:2}
 @media(max-width:740px){.garden-stage{width:max(100%,350px);aspect-ratio:10/12;background-image:url(assets/meadow-small.webp)}}
 .garden-tree::after,.garden-flower::after{content:"";position:absolute;bottom:3%;left:-12%;width:124%;height:11%;background:radial-gradient(ellipse,#603b8c4a,transparent 69%)}.garden-flower::after{height:17%}
+/* Keep the five agent cards centered on intermediate widths. */
+@media(min-width:681px) and (max-width:1040px){
+ .team{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+ .team article{grid-column:span 2;padding:20px 12px 24px}
+ .team article:nth-child(4){grid-column:2/span 2}
+ .team img{max-width:145px}
+ .block{padding-block:88px}
+ #demo{padding:55px 5%}
+}
+@media(max-width:950px){
+ .hero{margin-inline:14px}
+ .p2{bottom:2%}
+ #demo{margin-inline:16px}
+ #demo>div:first-child{text-align:center}
+ .copy p,.team p,#demo p,.credits p{text-wrap:balance}
+ #answer{min-height:0}
+}
+@media(max-width:680px){
+ .hero{margin-inline:9px}
+ .p2{bottom:6%}
+ .team a{padding:12px 8px;letter-spacing:-.04em}
+ .team{gap:12px}
+ #demo{margin-inline:10px;gap:26px;padding-inline:14px}
+ #demo p{font-size:16px}
+ .choices button{flex:1 0 auto;min-height:44px}
+ summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .credits p{max-width:30em}
+}
+@media(max-width:370px){
+ .team a{padding-inline:4px;width:100%}
+ .team article{padding-inline:6px}
+ .block{padding-inline:12px}
+ #demo{padding-inline:10px}
+ #demo h2{font-size:28px}
+ .copy .cta{margin-top:18px}
+}
+@media(max-height:500px) and (min-width:540px){
+ header{height:62px}
+ .hero{height:525px}
+ .copy{padding-top:26px}
+ h1{font-size:clamp(34px,5vw,44px);margin:12px 0}
+ .copy p{font-size:15px}
+ .copy .cta{height:46px;margin-top:14px;font-size:16px}
+ .pal{max-width:165px}
+ .p0,.p3{bottom:13%}
+ .p1,.p4{max-width:120px;bottom:3%}
+ .p2{bottom:0}
+ .block{padding-block:60px}
+}
+@media(min-width:681px) and (max-width:950px){
+ #demo .demo{width:min(100%,560px);margin:auto}
+}

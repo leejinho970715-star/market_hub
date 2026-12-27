@@ -48,3 +48,89 @@ nav .logo{background:#fff}
 footer>.credits+*{flex-shrink:0}
 @media(min-width:976px){footer{padding-right:90px}}
 @media(max-width:540px){footer{flex-direction:column;text-align:center}}
+/* Keep the assistant outside numeric inputs and retain a 44px tap area. */
+@media(min-width:701px) and (max-width:1366px){
+ #launcher{left:9px;right:auto;bottom:102px;width:50px;height:50px;z-index:6}
+ #launcher img{width:56px;margin-top:-10px}
+ footer{padding-right:0}
+}
+@media(min-width:1171px) and (max-width:1366px){#launcher{left:15px;width:56px;height:56px}}
+@media(min-width:701px) and (max-height:580px){
+ nav{gap:5px;padding:8px 0}
+ nav>*,nav .logo img{height:44px;width:44px}
+ nav .logo{margin-bottom:4px}
+ #launcher{bottom:62px;width:44px;height:44px;left:12px}
+ #launcher img{width:48px}
+}
+@media(min-width:701px) and (max-height:365px){nav .guide{display:none}}
+@media(max-width:1024px){
+ .field button,header button,#reset,#formula,#ask,#how{min-height:44px}
+ .box>.heading{margin-bottom:10px}
+ .field label{min-height:46px}
+ .field input{scroll-margin-block:90px}
+ #flow>div{line-height:1.45}
+ #report select{min-height:44px;max-width:100%}
+}
+@media(min-width:701px) and (max-width:759px){
+ #dataForm{column-gap:16px}
+ .field button{font-size:14px}
+ .field label{padding-inline:8px}
+}
+@media(min-width:481px) and (max-width:700px){
+ main{padding-inline:22px}
+ .rocket{width:auto;height:107%;top:-4%;right:1%}
+ #cards .metric img{max-width:64px}
+ .field label{width:55%}
+ .brand{font-size:23px}
+}
+@media(max-width:700px){
+ nav{height:calc(68px + env(safe-area-inset-bottom));padding-top:0}
+ #launcher{bottom:calc(9px + env(safe-area-inset-bottom))}
+ main{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ footer{padding-block:24px}
+ .field button{line-height:1.4}
+ .banner p{text-wrap:balance}
+ .heading{margin-top:17px;margin-bottom:10px}
+ #report p{line-height:1.7}
+ #flow>div{gap:5px}
+}
+@media(max-width:360px){
+ .field button{font-size:14px}
+ #agents span{letter-spacing:-.06em}
+ .connect div{gap:4px}
+ .connect button{flex-shrink:0;padding-inline:8px}
+ header{gap:6px}
+ .metric span{letter-spacing:-.045em}
+}
+dialog[open]:has(.send){
+ display:flex;flex-direction:column;max-height:calc(var(--visible-height,100dvh) - 24px);
+ height:min(700px,calc(var(--visible-height,100dvh) - 24px));overflow:hidden;
+ position:fixed;bottom:auto;top:calc(var(--visible-offset,0px) + max(12px,(var(--visible-height,100dvh) - 700px)/2));margin:0 auto;
+}
+dialog:has(.send) #details{display:flex;flex:1;min-height:0;flex-direction:column}
+dialog:has(.send) .heading{flex:none;margin:0 0 8px}
+dialog .messages{flex:1;min-height:0;height:auto;overscroll-behavior:contain}
+.messages>*{flex-shrink:0}
+.quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.quick button{flex-shrink:0;min-height:42px}
+.send{flex:none}
+.send input{min-height:44px}
+@media(max-width:540px){
+ dialog[open]:has(.send){width:calc(100% - 16px);max-width:none;border-radius:18px;padding:13px}
+ .quick{margin:8px 0;gap:5px}
+ .quick button{padding:8px}
+ .connect{padding:10px}
+ .messages p{max-width:96%}
+}
+@media(max-height:520px){
+ dialog[open]:has(.send){padding:10px 14px}
+ dialog:has(.send) .heading{margin-bottom:4px}
+ dialog:has(.send) h2{font-size:18px}
+ .connect{flex:none;margin-bottom:2px;padding:4px 10px}
+ .connect small,.quick{display:none}
+ .messages{gap:5px}
+ .messages p{padding:8px 12px}
+}
+dialog.compact .connect small,dialog.compact .quick{display:none}
+dialog.compact .connect{padding:3px 8px;margin:0}
+dialog.compact .heading{margin-bottom:2px}

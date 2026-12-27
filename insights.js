@@ -116,6 +116,24 @@ function chat(){
   $('#back').onclick=chat
   $('#authorize').onclick=()=>hubAI.connect().catch(()=>$('#authorize').textContent='브라우저 저장 권한을 확인하고 다시 시도하세요')
  }
+ if(window.visualViewport&&!modal.dataset.viewport){
+  modal.dataset.viewport='active'
+  const viewport=window.visualViewport
+  const fitChat=()=>{
+   modal.style.setProperty('--visible-height',viewport.height+'px')
+   modal.style.setProperty('--visible-offset',viewport.offsetTop+'px')
+   modal.classList.toggle('compact',viewport.height<520)
+  }
+  viewport.addEventListener('resize',fitChat)
+  viewport.addEventListener('scroll',fitChat)
+  fitChat()
+  modal.addEventListener('close',()=>{
+   viewport.removeEventListener('resize',fitChat)
+   viewport.removeEventListener('scroll',fitChat)
+   delete modal.dataset.viewport
+   modal.classList.remove('compact')
+  },{once:true})
+ }
  modal.onclose=()=>{hubAI.abort();modal.onclose=null}
  const log=$('.messages'), input=$('.send input')
  function add(text,user=false,who=k){
