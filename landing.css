@@ -28,3 +28,12 @@ footer{height:auto;padding:28px 0;gap:16px}
  .end .cta{height:50px;font-size:16px;margin-top:18px}
 }
 @media(max-width:740px){.end h2 span{display:block}}
+.end{position:relative;isolation:isolate;overflow:hidden}
+.garden-stage{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max(100%,936px);aspect-ratio:26/10;background:#c0d7ff url(assets/meadow.webp) center/100% 100% no-repeat;pointer-events:none;z-index:-1}
+.garden-stage>div{position:absolute;background-size:100% 100%;background-repeat:no-repeat}
+.garden-stage .garden-actor{background-size:0 0;z-index:1}
+.garden-actor>div{position:absolute;inset:0;background-image:inherit;background-size:400% 300%;transform-origin:50% 87%}
+.garden-actor::before{content:"";position:absolute;left:0;width:105%;bottom:2%;height:20%;background:radial-gradient(ellipse,#4b226b80,transparent 67%)}
+.garden-flower{z-index:2}
+@media(max-width:740px){.garden-stage{width:max(100%,350px);aspect-ratio:10/12;background-image:url(assets/meadow-small.webp)}}
+.garden-tree::after,.garden-flower::after{content:"";position:absolute;bottom:3%;left:-12%;width:124%;height:11%;background:radial-gradient(ellipse,#603b8c4a,transparent 69%)}.garden-flower::after{height:17%}

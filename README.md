@@ -1,6 +1,6 @@
 # market_hub
 
-[서비스 소개](https://leejinho970715-star.github.io/market_hub/) · [대시보드 열기](https://leejinho970715-star.github.io/market_hub/dashboard.html)
+[서비스 소개](https://markethub-beta-three.vercel.app/) · [대시보드 열기](https://markethub-beta-three.vercel.app/dashboard.html)
 
 브라우저에서 실행되는 마케팅 지표 계산기입니다. 지표 카드를 누르면 공식과 계산 과정을 확인할 수 있습니다.
 

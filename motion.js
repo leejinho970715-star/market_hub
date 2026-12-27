@@ -52,6 +52,7 @@
    document.querySelectorAll('.team img').forEach(img=>{
     gsap.from(img,{scale:.55,rotation:-12,ease:'back.out(2)',duration:.8,scrollTrigger:{trigger:img,start:'top 92%',toggleActions:'play none none reset'}})
    })
+   if(typeof animateGarden==='function')return animateGarden()
   })
  }
  function apply(){
