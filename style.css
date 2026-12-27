@@ -134,3 +134,6 @@ dialog .messages{flex:1;min-height:0;height:auto;overscroll-behavior:contain}
 dialog.compact .connect small,dialog.compact .quick{display:none}
 dialog.compact .connect{padding:3px 8px;margin:0}
 dialog.compact .heading{margin-bottom:2px}
+
+.heading .guide{background:#ffe9f1;color:#a4133c;padding:13px 18px;border-radius:14px;font-weight:700}
+.heading .guide:hover{background:#ffd6e7}
