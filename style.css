@@ -42,3 +42,7 @@ button:disabled{opacity:.55;cursor:wait}
 nav .logo{background:#fff}
 @media(max-width:700px){.brand::before{content:"";display:inline-block;width:29px;height:29px;background:url(assets/hub.svg) center/contain no-repeat;vertical-align:middle;margin-right:5px}.brand{font-size:20px}}
 @media(max-width:360px){.brand{font-size:17px}.brand::before{width:24px;margin-right:2px}#export{padding:10px 7px}}
+.credits{display:grid;gap:4px;font-size:14px;line-height:1.55;letter-spacing:0;text-wrap:balance}
+.credits strong{font-size:15px;font-weight:620;color:#39334f}
+@media(min-width:976px){footer{padding-right:90px}}
+@media(max-width:540px){footer{flex-direction:column;text-align:center}}
