@@ -137,3 +137,4 @@ dialog.compact .heading{margin-bottom:2px}
 
 header .guide{background:#ffe9f1;color:#a4133c;padding:13px 18px;border-radius:14px;font-weight:700}
 header .guide:hover{background:#ffd6e7}
+header .guide,#export{width:104px;min-height:48px;padding:13px 10px;text-align:center}
