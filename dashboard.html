@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>market_hub | 마케팅 성과 대시보드 · CTR, LPV율, CVR, AOV, ROAS 계산기</title>
+<meta name="description" content="노출, 클릭, 방문, 문의, 주문, 광고비와 매출을 입력해 CTR, LPV율, CVR, AOV, ROAS를 자동 계산하세요. 계산식과 전환 흐름을 확인하고 CSV로 저장할 수 있습니다.">
+<link rel="canonical" href="https://leejinho970715-star.github.io/market_hub/dashboard.html">
+<meta name="theme-color" content="#7641f5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="market_hub">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://leejinho970715-star.github.io/market_hub/dashboard.html">
+<meta property="og:title" content="market_hub | 마케팅 성과 대시보드">
+<meta property="og:description" content="광고 클릭부터 구매까지, 내 데이터로 살펴보는 마케팅 지표와 계산법">
+<meta property="og:image" content="https://leejinho970715-star.github.io/market_hub/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="market_hub 마케팅 성과 대시보드와 다섯 가지 핵심 지표">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"market_hub","url":"https://leejinho970715-star.github.io/market_hub/dashboard.html","inLanguage":"ko","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"마케팅 광고 성과 지표 계산기와 구매 전환 흐름 분석 대시보드"}</script>
+<script defer src="app.js"></script><script defer src="insights.js"></script>
+</head>
+<body id="home">
+<nav aria-label="주 메뉴">
+<a class="logo" href="#home" aria-label="market_hub 홈"><img src="assets/logo.svg" width="48" height="48" alt=""></a>
+<a href="#home" data-icon="grid" aria-label="대시보드" title="대시보드" aria-current="location"></a>
+<a href="#editor" data-icon="edit" aria-label="데이터 입력" title="데이터 입력"></a>
+<a href="#analysis" data-icon="graph" aria-label="전환 분석" title="전환 분석"></a>
+<button data-icon="book" class="guide" aria-label="지표 사전" title="지표 사전"></button>
+<button data-icon="help" id="help" aria-label="사용 방법" title="사용 방법"></button>
+</nav>
+<main>
+<header>
+<a class="brand" href="./">market<span>_hub</span></a>
+<button data-icon="book" class="guide">지표 사전</button>
+<button data-icon="download" id="export">CSV 저장</button>
+</header>
+<noscript>자동 계산을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+<div class="layout">
+<div class="intro">
+<section class="banner">
+<div class="orbit"></div>
+<img src="assets/rocket.png" alt="" class="rocket">
+<img src="assets/coin.png" alt="" class="coin">
+<i></i><i></i><i></i><i></i>
+<div class="copy">
+<div id="status">예시 데이터</div>
+<h1>마케팅 성과 대시보드</h1>
+<p>광고 노출부터 구매까지, 숫자만 입력하면<br>핵심 지표를 바로 계산해 드려요.</p>
+</div>
+</section>
+<div class="heading"><h2>핵심 지표</h2><button id="formula" data-icon="info">계산법 보기</button></div>
+<div id="cards" aria-live="polite"></div>
+</div>
+<section id="editor" class="box">
+<div class="heading"><h2 data-icon="edit">데이터 입력</h2><button id="reset" data-icon="reset">초기화</button></div>
+<p>같은 기간의 수치를 입력해 주세요.</p>
+<button id="mode"></button>
+<form id="dataForm" autocomplete="off"></form>
+<p id="warning" role="status"></p>
+<small data-icon="lock" id="privacy">입력한 값은 이 브라우저에만 저장돼요.</small>
+</section>
+<div id="analysis"><section class="insight box"><div class="heading"><h2><img src="assets/pal0.png" alt="">허브의 인사이트</h2><button id="ask">질문하기 ↗</button></div><div id="report" aria-live="polite"></div></section>
+<section class="box">
+<div class="heading"><h2>구매 전환 흐름</h2><select id="basis" aria-label="비율 기준"><option>직전 단계 대비</option><option>노출 대비</option></select></div>
+<div id="flow"></div>
+</section>
+<div class="heading"><h2>추가 지표</h2></div>
+<div id="extras"></div>
+</div>
+</div>
+<footer>© market_hub <button id="how">사용 방법</button></footer>
+</main>
+<dialog aria-labelledby="title"><div class="heading"><h2 id="title"></h2><button data-icon="close" aria-label="닫기" id="close"></button></div><div id="details"></div></dialog>
+</body>
+</html>
+

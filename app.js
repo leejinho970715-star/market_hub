@@ -1,0 +1,164 @@
+const $ = s => document.querySelector(s)
+const paths = {
+  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  edit:'M20 13v6q0 2-2 2H5q-2 0-2-2V6q0-2 2-2h7 M9 15l1-4 9-9 3 3-9 9z M17 4l3 3',
+  graph:'M4 20v-6h3v6z M11 20V9h3v11z M18 20V4h3v16z',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.2Q12 12 12 14 M12 17h.01',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5 M12 7.5v.15',
+  download:'M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
+  reset:'M3 4v6h6 M3 10a9 9 0 1 1 1 7',
+  lock:'M6 10h12v11H6z M8 10V7a4 4 0 0 1 8 0v3',
+  close:'M5 5l14 14 M19 5 5 19'
+}
+const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)))
+const fields = [
+ ['광고 노출 수','회',120000,'광고가 화면에 표시된 총횟수'],
+ ['링크 클릭 수','회',4200,'광고에서 사이트로 연결되는 링크를 누른 횟수'],
+ ['랜딩페이지 조회 수','회',3570,'광고를 클릭한 뒤 도착 페이지가 실제로 열린 횟수'],
+ ['광고 구매 수','건',126,'광고 클릭으로 발생한 전환 구매 건수'],
+ ['전체 주문 수','건',180,'광고 구매를 포함한 전체 결제 완료 주문 건수'],
+ ['총매출','원',9000000,'전체 주문에서 발생한 매출'],
+ ['광고 전환매출','원',6300000,'광고 구매에 해당하는 매출'],
+ ['광고 지출액','원',1500000,'해당 광고에 실제로 쓴 비용'],
+ ['사이트 방문자 수','명',5400,'사이트에 방문한 사람 수로, 중복 방문은 한 명으로 계산해요.'],
+ ['문의 수','건',270,'사이트에서 접수한 상담·견적 등 문의 건수'],
+ ['장바구니 추가 수','건',600,'사이트에서 상품을 장바구니에 담은 횟수']
+]
+// 약어, 이름, 분자, 분모, 단위, 설명, 아이콘, 배수
+const metrics = [
+ ['CTR','클릭률',1,0,'%', '광고 노출 100회당 링크가 클릭된 횟수예요. 광고 문구와 소재를 비교할 때 활용해요.','click'],
+ ['LPV율','랜딩페이지 조회율',2,1,'%','클릭 중 도착 페이지가 실제로 열린 비율이에요. 낮다면 로딩 속도와 추적 설정을 확인해 보세요.','page'],
+ ['CVR','구매 전환율',3,1,'%','광고 링크 클릭 대비 구매 건수예요. 여기서는 랜딩페이지 조회 수가 아닌 클릭 수를 기준으로 해요.','bag'],
+ ['AOV','객단가',5,4,'원','주문 한 건당 평균 결제 금액이에요. 광고 외 경로의 주문과 매출도 포함해요.','coin'],
+ ['ROAS','광고 수익률',6,7,'%','광고비 대비 전환매출의 비율이에요. 400%라면 광고비 1원당 매출 4원이라는 뜻이에요. 원가 등을 차감한 순이익과는 달라요.','chart'],
+ ['CPC','클릭당 비용',7,1,'원','광고 링크 클릭 한 번에 든 평균 비용이에요.'],
+ ['CPM','1,000회 노출 비용',7,0,'원','광고 노출 1,000회에 든 평균 비용이에요.',null,1000],
+ ['CPA','구매당 비용',7,3,'원','광고를 통해 구매 한 건을 확보하는 데 쓴 평균 비용이에요.'],
+ ['문의율','방문자 대비 문의',9,8,'%','방문자 100명당 접수된 문의 건수예요. 같은 사람이 여러 번 문의할 수 있어요.'],
+ ['장바구니 추가율','방문자 대비 추가',10,8,'%','방문자 100명당 장바구니에 추가한 횟수예요. 중복 추가를 포함해요.'],
+ ['RPV','방문자당 매출',5,8,'원','방문자 한 명당 발생한 평균 매출이에요.']
+]
+const format = n => n.toLocaleString('ko-KR',{maximumFractionDigits:2})
+const scale = m=>m[7] || (m[4]==='%'?100:1)
+const formula = (m,actual=false)=>{
+ const label=i=>actual? format(values[i])+fields[i][1]:fields[i][0]
+ return label(m[2])+' ÷ '+label(m[3])+(scale(m)>1?' × '+format(scale(m)):'')
+}
+const ratio=(a,b,k=100)=>a===null || !b ? null : a/b*k
+const result=m=>ratio(values[m[2]],values[m[3]],scale(m))
+const display=(n,unit='%')=>n===null?'—':(n>0&&n<.005?'< 0.01':format(n))+unit
+const key='market_hub.data.v1'
+let saved, values, sample=true, mixed=false
+try {saved=JSON.parse(localStorage.getItem(key))} catch {}
+function valid(a){return Array.isArray(a)&&a.length===fields.length&&a.every(n=>n===null||(Number.isSafeInteger(n)&&n>=0&&n<1e13))}
+if(valid(saved?.values)){
+ values=saved.values
+ sample=!!saved.sample
+ mixed=!!saved.mixed
+}else values=fields.map(f=>f[2])
+const modal=$('dialog')
+function openDialog(title,html){
+ $('#title').textContent=title
+ $('#details').innerHTML=html
+ modal.showModal()
+ modal.scrollTop=0
+}
+$('#close').onclick=()=>modal.close()
+modal.onclick=e=>{
+ const r=modal.getBoundingClientRect()
+ if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()
+}
+function explain(i){
+ const m=metrics[i],v=result(m)
+ return '<article><h3>'+m[0]+' · '+m[1]+'</h3><p>'+m[5]+'</p><strong>'+formula(m)+'</strong><p>'+(v===null?(values[m[3]]===0?'나누는 값이 0이라 계산할 수 없어요.':'두 항목을 모두 입력하면 계산돼요.'):formula(m,true)+' ≈ '+display(v,m[4]))+'</p></article>'
+}
+function guide(){openDialog('지표 사전',metrics.map((_,i)=>explain(i)).join(''))}
+document.querySelectorAll('.guide,#formula').forEach(b=>b.onclick=guide)
+$('#how').onclick=$('#help').onclick=()=>openDialog('사용 방법','<p>처음에는 예시 숫자로 계산한 결과가 보여요. ‘내 데이터 입력’을 누르면 빈 양식으로 시작할 수 있어요.</p><p>하나의 기간과 캠페인을 정하고 아는 값만 입력하세요. 빈칸과 분모가 0인 계산은 —로 표시해요. 수치와 금액은 정수로 입력하고 결과는 소수 둘째 자리까지 표시해요.</p><p>지표 카드를 누르면 계산식을 확인할 수 있어요. CSV 저장으로 입력값과 결과를 함께 내려받으세요.</p><h3>입력 항목 안내</h3>'+fields.map(f=>'<p><b>'+f[0]+'</b><br>'+f[3]+'</p>').join(''))
+function clearData(){
+ if(!sample&&values.some(v=>v!==null)&&!confirm('저장된 입력값을 모두 지울까요?'))return
+ sample=mixed=false
+ values=fields.map(()=>null)
+ refresh()
+ inputs[0].focus()
+}
+$('#reset').onclick=clearData
+$('#mode').onclick=()=>{
+ if(sample||mixed)return clearData()
+ if(values.some(v=>v!==null)&&!confirm('현재 입력값을 예시 데이터로 바꿀까요?'))return
+ sample=true
+ values=fields.map(f=>f[2])
+ refresh()
+}
+fields.forEach(([label,unit,,desc],i)=>{
+ if([0,4,8].includes(i))$('form').insertAdjacentHTML('beforeend','<h3>'+({0:'광고 유입과 전환',4:'주문과 매출',8:'사이트 활동'})[i]+'</h3>')
+ $('form').insertAdjacentHTML('beforeend','<div class="field"><button type="button" aria-label="'+label+' 설명">'+label+icon('info')+'</button><label><input aria-label="'+label+'" inputmode="numeric" placeholder="미입력" aria-describedby="warning"><span>'+unit+'</span></label></div>')
+ $('form').lastChild.querySelector('button').onclick=()=>openDialog(label,'<p>'+desc+'</p><strong>단위 · '+unit+'</strong>')
+})
+const inputs=[...document.querySelectorAll('input')]
+inputs.forEach((input,i)=>{
+ input.onfocus=()=>input.select()
+ input.oninput=()=>{
+  const raw=input.value.replace(/,/g,'').trim()
+  if(!/^\d{0,13}$/.test(raw)){
+   input.value=values[i]===null?'':format(values[i])
+   $('#warning').textContent='0 이상 13자리 이하의 정수만 입력해 주세요.'
+   return
+  }
+  if(sample){sample=false;mixed=true}
+  const tail=input.value.slice(input.selectionStart).replace(/,/g,'').length
+  values[i]=raw===''?null:Number(raw)
+  input.value=raw===''?'':format(values[i])
+  let pos=input.value.length,left=tail
+  while(left>0&&pos>0)if(input.value[--pos]!==',')left--
+  input.setSelectionRange(pos,pos)
+  update()
+ }
+})
+metrics.forEach((m,i)=>{
+ const el=document.createElement('button')
+ el.className='metric'
+ el.innerHTML=(m[6]?'<img alt="" src="assets/'+m[6]+'.png">':'')+'<b>'+m[0]+'</b><span>'+m[1]+'</span><strong></strong>'
+ el.onclick=()=>openDialog('계산법 보기',explain(i))
+ $(i<5?'#cards':'#extras').append(el)
+})
+function flow(){
+ $('#flow').replaceChildren()
+ for(let i=0;i<4;i++){
+  const v=values[i],r=ratio(v,values[$('#basis').selectedIndex?0:i-1])
+  const width=v===null||!v?0:Math.max(1,100*v/Math.max(...values.slice(0,4),1))
+  $('#flow').insertAdjacentHTML('beforeend','<div><span>'+['노출','클릭','랜딩 조회','구매'][i]+'</span><div class="track"><div style="width:'+width+'%"></div></div><b>'+(v===null?'—':format(v))+'</b><span>'+(i?display(r):'기준')+'</span></div>')
+ }
+}
+$('#basis').onchange=flow
+function update(){
+ $('#status').textContent=sample?'예시 데이터':mixed?'예시 수정 중':'내 데이터'
+ $('#mode').textContent=sample?'내 데이터 입력 →':mixed?'예시를 비우고 시작하기':'예시 데이터 불러오기'
+ document.querySelectorAll('.metric strong').forEach((el,i)=>{
+ const value=display(result(metrics[i]),metrics[i][4])
+ el.textContent=value
+ el.classList.toggle('long',value.length>10)
+ })
+ $('#warning').textContent=[[1,0],[2,1],[3,4],[6,5]].filter(([a,b])=>values[b]!==null&&values[a]>values[b]).map(([a,b])=>fields[a][0]+' 값이 '+fields[b][0]+'보다 커요. 집계 범위를 확인해 주세요.').join(' ')
+ flow()
+ if(typeof report==='function')report()
+ try{localStorage.setItem(key,JSON.stringify({sample,mixed,values}))}catch{$('#privacy').textContent='브라우저 저장이 제한돼요. CSV로 저장해 주세요.'}
+}
+function refresh(){inputs.forEach((el,i)=>el.value=values[i]===null?'':format(values[i]));update()}
+refresh()
+$('#export').onclick=()=>{
+ const rows=[['구분','항목','값','단위','계산식'],...fields.map((f,i)=>['입력',f[0],values[i],f[1],'']),...metrics.map(m=>['결과',m[0]+' '+m[1],result(m)?.toFixed(6),m[4],formula(m)])]
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(x=>'"'+(x??'')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='market_hub_'+$('#status').textContent+'.csv';a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function active(){
+ document.querySelectorAll('nav a[data-icon]').forEach(a=>{
+ if(a.hash===(location.hash||'#home'))a.setAttribute('aria-current','location')
+ else a.removeAttribute('aria-current')
+ })
+}
+window.addEventListener('hashchange',active)
+active()
