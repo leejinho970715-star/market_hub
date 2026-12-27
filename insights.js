@@ -33,15 +33,37 @@ function breakdown(i){
  const [action,hypothesis,guard]=actions[i]
  return [summary,insight,action,hypothesis+' 같은 기간에 대상자를 무작위로 나눠 기존안과 변경안을 비교하고 '+guard+' 지표도 함께 확인하세요.']
 }
-const sections=['핵심 수치','해석','먼저 할 일','실험 가설']
-let selected=-1
+const sections=['핵심 수치','인사이트','다음 과제','실험 가설']
+const team=[
+ ['모리','유입',2,'광고가 얼마나 관심을 끌었는지 같이 볼까요?'],
+ ['써니','랜딩',3,'클릭한 뒤 페이지가 잘 열렸는지 살펴볼게요.'],
+ ['허브','구매',0,'고객이 결제까지 가는 길을 함께 살펴봐요.'],
+ ['로지','주문',1,'한 번의 주문이 만드는 매출을 살펴볼게요.'],
+ ['코비','광고비',4,'쓴 광고비와 돌아온 매출을 비교해 볼게요.']
+]
+const owner=i=>[0,1,2,3,4,4,4,4,2,2,3][i]??2
+const requested=new URLSearchParams(location.search).get('agent')
+let selected=/^[0-4]$/.test(requested)?Number(requested):-1
+const focusMetric=()=>selected<0?priority():selected
+team.forEach(([name,role,id],i)=>{
+ const button=document.createElement('button')
+ button.innerHTML='<img src="assets/pal'+id+'.png" alt=""><b>'+name+'</b><span>'+role+'</span>'
+ button.onclick=()=>{selected=i;report()}
+ $('#agents').append(button)
+})
 $('#report').innerHTML='<select aria-label="분석할 지표"><option value="-1">자동 선택</option>'+metrics.map((m,i)=>'<option value="'+i+'">'+m[0]+' · '+m[1]+'</option>').join('')+'</select><div></div>'
 function report(){
- const i=selected<0?priority():selected
- $('#report div').innerHTML=breakdown(i).map((s,j)=>'<p><b>'+sections[j]+'</b>'+s+'</p>').join('')
+ const i=focusMetric(), k=owner(i), [name,role,id,greeting]=team[k]
+ $('#report select').value=selected
+ document.querySelectorAll('#agents button').forEach((btn,index)=>btn.setAttribute('aria-pressed',index===k))
+ $('#report div').innerHTML='<a class="source" href="#editor">'+$('#status').textContent+' · 입력값 변경 ↗</a><h3>'+name+' · '+role+'</h3><p>'+greeting+'</p>'+breakdown(i).map((s,j)=>'<p><b>'+sections[j]+'</b>'+s+'</p>').join('')
+ if($('#launcher')){
+  $('#launcher img').src='assets/pal'+id+'.png'
+  $('#launcher').title=name+'에게 질문하기'
+  $('#launcher').setAttribute('aria-label',name+' 챗봇 열기')
+ }
 }
 $('#report select').onchange=e=>{selected=Number(e.target.value);report()}
-report()
 
 // 한국어 문자 2-gram TF-IDF 최근접 예문 분류. 사용자 질문은 저장하거나 전송하지 않는다.
 const examples=['광고 클릭률 클릭율 노출 대비 클릭 씨티알','랜딩페이지 조회율 랜딩 이탈 이탈률 로딩 어디서 빠져나가 클릭 후 조회','구매율 구매 전환율 결제율 구매가 안돼','주문 금액 객단가 평균 결제','로아스 광고수익률 광고 효율 광고비 대비 매출 광고 수익성','클릭당 비용 클릭 단가','천회 노출 비용 노출 단가','구매당 비용 전환 단가','문의율 상담 신청 문의','장바구니 추가율','방문자당 매출 방문당 매출','요약해줘 핵심 성과 분석 결과 전체 현황 성적 알려줘','개선 대책 가설 실험 추천 다음 할일 인사이트 문제 전략 어떻게 해야 해 테스트']
@@ -55,6 +77,14 @@ function classify(q){
  if(abbr>=0)return abbr
  const name=metrics.findIndex(m=>clean(q).includes(clean(m[1])))
  if(name>=0)return name
+ const agent=team.findIndex(a=>q.includes(a[0]))
+ if(agent>=0)return agent
+ if(/클릭률|클릭율/.test(q))return 0
+ if(/랜딩|이탈|로딩/.test(q))return 1
+ if(/전환율|구매율|결제율/.test(q))return 2
+ if(/로아스|광고\s*수익|광고\s*효율/.test(q))return 4
+ if(/문의/.test(q))return 8
+ if(/장바구니/.test(q))return 9
  if(/실험|가설|테스트|대책|추천|인사이트|개선|어떻게|해볼까|전략/.test(q))return 12
  if(/요약|전체|핵심|성과|결과/.test(q))return 11
  const query=grams(q)
@@ -76,17 +106,32 @@ function answer(q){
  return data.map((s,j)=>sections[j]+' · '+s).join('\n\n')
 }
 function chat(){
- openDialog('허브에게 물어보기','<small>'+$('#status').textContent+' · 기기 내 질문 분류와 규칙 기반 분석</small><div class="messages" role="log"></div><div class="quick">'+['성과 요약','랜딩 이탈','ROAS','실험 추천'].map(t=>'<button>'+t+'</button>').join('')+'</div><form class="send"><input aria-label="질문" placeholder="예: CVR을 어떻게 높일까?" maxlength="240" required autocomplete="off"><button class="primary">전송</button></form>')
+ const k=owner(focusMetric()), current=team[k]
+ openDialog('팀에게 물어보기','<small>'+$('#status').textContent+' · 기기 내 질문 분류와 규칙 기반 분석</small><div class="messages" role="log"></div><div class="quick">'+['성과 요약','랜딩 이탈','ROAS','실험 추천'].map(t=>'<button>'+t+'</button>').join('')+'</div><form class="send"><input aria-label="질문" placeholder="예: CVR을 어떻게 높일까?" maxlength="240" required autocomplete="off"><button class="primary">전송</button></form>')
  const log=$('.messages'), input=$('.send input')
- function add(text,user=false){
+ function add(text,user=false,who=k){
+  if(!user){
+   const [name,role,id]=team[who]
+   const speaker=document.createElement('b')
+   speaker.innerHTML='<img alt="" src="assets/pal'+id+'.png">'+name+' · '+role
+   log.append(speaker)
+  }
   const el=document.createElement('p');el.textContent=text
   if(user)el.className='user'
-  log.append(el);log.scrollTop=log.scrollHeight
+  log.append(el)
+  log.scrollTop=user?log.scrollHeight:el.previousElementSibling.offsetTop
  }
- add('안녕하세요, 허브예요! 현재 입력한 데이터에서 어떤 점이 궁금하세요?')
- function send(q){if(q.trim()){add(q,true);add(answer(q));input.value=''}}
+ add('안녕하세요! '+current[1]+' 담당 '+current[0]+'입니다. '+current[3]+' 다른 지표는 담당 친구가 답해 드려요.')
+ function send(q){
+  if(!q.trim())return
+  const t=classify(q)
+  add(q,true)
+  add(answer(q),false,t===12?k:owner(t))
+  input.value=''
+ }
  $('.send').onsubmit=e=>{e.preventDefault();send(input.value)}
  document.querySelectorAll('.quick button').forEach(btn=>btn.onclick=()=>send(btn.textContent))
 }
 document.body.insertAdjacentHTML('beforeend','<button id="launcher" aria-label="허브 챗봇 열기" title="허브에게 질문하기"><img src="assets/pal0.png" alt=""></button>')
 $('#ask').onclick=$('#launcher').onclick=chat
+report()

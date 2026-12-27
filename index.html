@@ -46,15 +46,19 @@
 <small>MEET THE TEAM</small><h2>혼자서도, 한 팀처럼</h2>
 <p>가장 궁금한 단계부터 살펴보세요.</p>
 <div class="team">
-<article><img loading="lazy" alt="" src="assets/pal2.png"><b>모리 · 유입</b><h3>CTR</h3><p>노출 중 얼마나 클릭했을까?</p><p>광고 소재별 클릭률을 비교해 보세요.</p></article><article><img loading="lazy" alt="" src="assets/pal3.png"><b>써니 · 랜딩</b><h3>LPV율</h3><p>클릭 후 페이지가 열렸을까?</p><p>클릭과 실제 조회의 차이를 확인해요.</p></article><article><img loading="lazy" alt="" src="assets/pal0.png"><b>허브 · 구매</b><h3>CVR</h3><p>클릭이 구매로 이어졌을까?</p><p>구매를 돕는 실험 가설을 제안해요.</p></article><article><img loading="lazy" alt="" src="assets/pal1.png"><b>로지 · 주문</b><h3>AOV</h3><p>한 번에 얼마를 쓸까?</p><p>주문 한 건당 평균 매출을 계산해요.</p></article><article><img loading="lazy" alt="" src="assets/pal4.png"><b>코비 · 광고비</b><h3>ROAS</h3><p>광고비만큼 매출이 났을까?</p><p>지출 대비 광고 전환매출을 살펴봐요.</p></article>
+<article><img loading="lazy" alt="" src="assets/pal2.png"><b>모리 · 유입</b><h3>CTR</h3><p>클릭을 부르는 광고 문구를 함께 실험해 봐요.</p><a href="dashboard.html?agent=0#analysis">모리에게 분석 받기 ↗</a></article>
+<article><img loading="lazy" alt="" src="assets/pal3.png"><b>써니 · 랜딩</b><h3>LPV율</h3><p>클릭과 조회의 차이를 짚고 로딩 개선을 도와요.</p><a href="dashboard.html?agent=1#analysis">써니에게 분석 받기 ↗</a></article>
+<article><img loading="lazy" alt="" src="assets/pal0.png"><b>허브 · 구매</b><h3>CVR</h3><p>결제 전 망설임을 줄이는 가설을 세워요.</p><a href="dashboard.html?agent=2#analysis">허브에게 분석 받기 ↗</a></article>
+<article><img loading="lazy" alt="" src="assets/pal1.png"><b>로지 · 주문</b><h3>AOV</h3><p>한 번에 담는 금액을 높일 방법을 찾아요.</p><a href="dashboard.html?agent=3#analysis">로지에게 분석 받기 ↗</a></article>
+<article><img loading="lazy" alt="" src="assets/pal4.png"><b>코비 · 광고비</b><h3>ROAS</h3><p>광고비 대비 매출을 계산하고 효율을 점검해요.</p><a href="dashboard.html?agent=4#analysis">코비에게 분석 받기 ↗</a></article>
 </div>
 </section>
 <section id="demo" class="block">
-<div><small>LIVE DEMO</small><h2>숫자가 낯설 땐<br>허브에게 물어보세요</h2>
+<div><small>LIVE DEMO</small><h2>숫자가 낯설 땐<br>팀에게 물어보세요</h2>
 <p>예시 질문을 선택해 답변을 확인하세요.<br>대시보드에서는 내 데이터로 직접 질문할 수 있어요.</p>
 <a href="dashboard.html#analysis" class="cta">내 데이터 분석하기 <span>↗</span></a></div>
 <div class="demo">
-<b><img src="assets/pal0.png" alt="">허브 <em>예시 데이터</em></b>
+<b><img src="assets/pal3.png" alt=""><span>써니</span> <em>예시 데이터</em></b>
 <div id="question"></div><div id="answer" aria-live="polite"></div>
 <div class="choices"><button>어디서 이탈했어?</button><button>어떤 실험을 해볼까?</button><button>광고 수익률은?</button></div>
 </div>
@@ -71,7 +75,12 @@
 <script>
 const replies=['링크 클릭 4,200회 중 랜딩페이지 조회는 3,570회예요. 차이는 630회(15%)예요. 실제 이탈인지 추적 누락인지 먼저 확인해 보세요.','모바일 첫 화면 이미지를 압축하면 랜딩페이지 조회율이 높아질까요? 기존 버전과 압축 버전의 조회율을 비교하고 구매 전환율도 함께 확인하세요.','광고비 150만 원에 전환매출 630만 원으로 ROAS는 420%예요. 광고비 1원당 매출 4.2원으로, 순이익을 알려면 원가도 필요해요.']
 document.querySelectorAll('.choices button').forEach((btn,i)=>{
- btn.onclick=()=>{document.getElementById('question').textContent=btn.textContent;document.getElementById('answer').textContent=replies[i]}
+ btn.onclick=()=>{
+  document.querySelector('.demo img').src='assets/pal'+[3,3,4][i]+'.png'
+  document.querySelector('.demo span').textContent=['써니','써니','코비'][i]
+  document.getElementById('question').textContent=btn.textContent
+  document.getElementById('answer').textContent=replies[i]
+ }
  if(!i)btn.click()
 })
 </script>
