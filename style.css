@@ -44,5 +44,7 @@ nav .logo{background:#fff}
 @media(max-width:360px){.brand{font-size:17px}.brand::before{width:24px;margin-right:2px}#export{padding:10px 7px}}
 .credits{display:grid;gap:4px;font-size:14px;line-height:1.55;letter-spacing:0;text-wrap:balance}
 .credits strong{font-size:15px;font-weight:620;color:#39334f}
+.credits p{margin:0 0 10px;font-size:15px;line-height:1.6;letter-spacing:-.02em;color:#514d66;text-wrap:balance}
+footer>.credits+*{flex-shrink:0}
 @media(min-width:976px){footer{padding-right:90px}}
 @media(max-width:540px){footer{flex-direction:column;text-align:center}}
