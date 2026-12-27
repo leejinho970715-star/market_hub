@@ -1,9 +1,9 @@
 (()=>{
  if(!window.gsap||!window.ScrollTrigger)return
  gsap.registerPlugin(ScrollTrigger)
- const button=document.querySelector('#motion')
+ const hero=document.querySelector('.hero')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let scene,stopped=reduced.matches
+ let scene
  function enable(){
   scene=gsap.context(()=>{
    const reveal=(selector,stagger=.08)=>{
@@ -13,7 +13,7 @@
      }})
     })
    }
-   if(!button){
+   if(!hero){
     reveal('.metric',.035);reveal('.insight, #analysis .box:not(.insight)',0)
     return
    }
@@ -57,12 +57,9 @@
  function apply(){
   scene?.revert()
   document.querySelectorAll('.pal span').forEach(s=>{s.parentElement.classList.remove('ready');s.remove()})
-  document.body.classList.toggle('still',stopped)
-  if(button){button.textContent=stopped?'▶':'Ⅱ';button.title=stopped?'모션 재생':'모션 정지';button.setAttribute('aria-label',button.title)}
-  if(!stopped)enable()
+  if(!reduced.matches)enable()
  }
- if(button)button.onclick=()=>{stopped=!stopped;apply()}
- reduced.addEventListener('change',e=>{stopped=e.matches;apply()})
+ reduced.addEventListener('change',apply)
  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>ScrollTrigger.refresh()))
  apply()
 })()
