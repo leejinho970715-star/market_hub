@@ -233,7 +233,7 @@ function createRevenueLab(){
  <div class="track" aria-hidden="true"><div></div></div></div>
  <div class="adjust">${dimensions.map(name=>`<label><span class="pair">${name}<output></output></span><input type="range" aria-label="${name}" min="0" max="200" value="100"></label>`).join('')}</div>
  <small class="note"></small>`
- $('#cards').after(lab)
+ $('#extras').after(lab)
  const sliders=[...lab.querySelectorAll('input')]
  const outputs=lab.querySelectorAll('output')
  const [base,estimate]=lab.querySelectorAll('b')
@@ -323,7 +323,7 @@ function createAdLab(){
  <a href="#purchaseFlow" id="showAdFlow">광고 조정값으로 퍼널 보기 ↓</a>
  <small class="ad-note" role="status"></small>
  <small>기준의 0~200%까지 조절할 수 있어요. 비율 차이는 %p로, 비용 차이는 원으로 표시해요. 비용은 줄어들면 초록색으로 표시해요. 분모가 0이거나 입력값이 없으면 —로 표시해요.</small>`
- $('#cards').after(panel)
+ $('#extras').after(panel)
  const controls=[...panel.querySelectorAll('label')]
  const charts=panel.querySelectorAll('article')
  function draw(){
