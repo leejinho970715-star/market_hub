@@ -88,3 +88,4 @@ body #extras .metric strong { color: inherit; }
 
 
 
+body #extras .metric strong { max-width: 92%; white-space: nowrap; }
