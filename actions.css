@@ -23,3 +23,19 @@ body:not(#home) header nav a,body:not(#home) summary{background:#f1edff;color:#5
 body:not(#home) header nav a:hover,body:not(#home) summary:hover{background:#e4dcff}
 body:not(#home) .choices button{background:#f1edff}
 body:not(#home) .choices button:hover{background:#e3dbff}
+
+.categoryBox{position:relative;display:grid;min-width:0;gap:6px}
+.categoryBox:focus-within{z-index:12}
+.catField{position:relative;min-width:0}
+#home .catField input{padding-right:42px;height:44px;min-width:0;text-overflow:ellipsis}
+#home .catField button{position:absolute;right:5px;top:5px;width:34px;min-height:34px;height:34px;border-radius:8px;padding:0 0 6px;font-size:19px;background:#eee9ff;color:#5435bf}
+#home .catField button:hover{background:#e1d8ff}
+.catPopup{position:absolute;top:calc(100% + 5px);left:0;width:100%;border:1px solid #ded7fb;background:#fff;border-radius:14px;box-shadow:0 12px 34px #27165724;overflow:hidden;z-index:2}
+.catPopup.catUp{top:auto;bottom:calc(100% - 15px)}
+.catPopup [role=listbox]{overflow-y:auto;overscroll-behavior:contain;max-height:min(228px,33dvh);padding:5px;scrollbar-width:thin}
+.catPopup [role=option]{color:#39354b;cursor:pointer;border-radius:8px;line-height:1.4;font-size:14px;padding:10px 9px;overflow-wrap:anywhere}
+.catPopup [role=option]:hover,.catPopup [role=option][aria-selected=true]{background:#ede8ff;color:#5026bc}
+.catHeading{color:#746a93;font-weight:650;font-size:12px;padding:10px 9px 4px}
+.catPopup .catNew{background:#f5f2ff;color:#5d2bc6;font-weight:650}
+#home .catPopup small{display:block;font-size:12px;padding:8px 10px;background:#f7f6fc;border-top:1px solid #eeecf6;line-height:1.45}
+@media(max-width:600px){.kTools .catPopup{width:calc(200% + 9px)}.kTools .categoryBox:nth-child(2n) .catPopup{left:auto;right:0}}

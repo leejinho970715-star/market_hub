@@ -6,7 +6,7 @@
  const editor=document.createElement('div')
  editor.className='kEntry'
  editor.innerHTML=`<div class="kFlex"><b>광고별 실적</b><a href="#kpi">KPI 대시보드 ↗</a></div>
- <small>공개용 별칭만 사용하세요. 분류는 선택 사항이에요. 같은 실적을 중복 입력하지 마세요.</small>
+ <small>공개용 별칭만 사용하세요. 분류는 검색하거나 직접 입력할 수 있어요. 비워 두면 미분류로 집계해요. 같은 실적을 중복 입력하지 마세요.</small>
  <label>실적 날짜<input type="date" id="kDate" required min="1900-01-01" max="9999-12-31"></label>
  <label>캠페인명<input id="kCampaign" autocomplete="off" maxlength="32" placeholder="예시 · 봄맞이 행사" list="kNames"></label><datalist id="kNames"></datalist>
  <label>소재명<input id="kCreative" autocomplete="off" maxlength="32" placeholder="예시 · 영상 A" list="kAds"></label><datalist id="kAds"></datalist>`
@@ -40,28 +40,126 @@
  const source=$('#kSource'),filter=$('#kFilter'),sub=$('#kSub'),from=$('#kFrom'),to=$('#kTo')
  const catalog={"유입 경로":{"검색·탐색":"자연 검색|유료 검색|브랜드 검색|쇼핑 검색|이미지 검색|지도·지역 검색|앱스토어 검색|AI 검색·추천","소셜·콘텐츠":"자연 소셜|유료 소셜|커뮤니티|블로그|카페|인플루언서|숏폼 영상|일반 영상|라이브 방송|팟캐스트","광고·외부 추천":"디스플레이 광고|동영상 광고|네이티브 광고|제휴 링크|외부 사이트 추천|언론 보도|가격 비교|리워드 광고|쇼핑몰 추천","메시지·직접 방문":"직접 유입|이메일|뉴스레터|문자 메시지|메신저|앱 푸시|웹 푸시|앱 내 배너|딥링크","오프라인·기타":"QR 코드|오프라인 매장|행사·전시|친구 추천|인쇄물|옥외 광고|기타 경로"},"캠페인 유형":{"인지·도달":"브랜드 인지도|도달 확대|노출 확대|브랜드 검색|신제품 출시|브랜드 리뉴얼|영상 조회|영상 완주","유입·참여":"신규 유입|웹사이트 방문|랜딩 조회|게시물 참여|팔로워 확보|채널 구독|콘텐츠 확산|이벤트 참여|앱 설치|앱 재참여","리드·상담":"잠재고객 확보|회원가입|상담 신청|견적 요청|무료 체험|자료 다운로드|세미나 신청|예약 유도|매장 방문|전화 연결","판매·전환":"구매 전환|신규 고객 구매|장바구니 추가|결제 유도|카탈로그 판매|정기 구독|매출 극대화|라이브 판매|사전 예약|쿠폰 발급|시즌 프로모션|한정 특가","재방문·관계":"리타기팅|장바구니 리타기팅|재구매|휴면 고객 복귀|이탈 방지|온보딩|충성 고객 관리|추천인 모집|업셀링|교차 판매|기타 유형"},"소재 종류":{"이미지·배너":"단일 이미지|피드 이미지|스토리 이미지|가로 배너|세로 배너|정사각 배너|반응형 배너|애니메이션 GIF|HTML5 배너|제품 사진|인포그래픽|일러스트|전후 비교 이미지","영상·오디오":"숏폼 영상|릴스|쇼츠|스토리 영상|피드 영상|롱폼 영상|인스트림 영상|범퍼 광고|라이브 영상|제품 시연|사용 후기 영상|튜토리얼 영상|모션 그래픽|인터뷰 영상|오디오 광고","텍스트·메시지":"검색 문구|텍스트 링크|블로그 글|기사형 콘텐츠|리뷰 글|이메일 본문|뉴스레터|문자 메시지|메신저 카드|푸시 알림","복합·참여형":"캐러셀|카드뉴스|컬렉션|상품 카탈로그|쇼핑 피드|리드 양식|퀴즈·설문|체험형 광고|플레이어블 광고|AR 필터|사용자 제작 콘텐츠|인플루언서 콘텐츠|기타 소재"},"광고 매체":{"국내 검색·콘텐츠":"네이버 검색광고|네이버 성과형 디스플레이|네이버 쇼핑|네이버 블로그|네이버 카페|네이버 밴드|다음 검색|카카오모먼트|카카오톡|카카오 채널|카카오스토리|브런치스토리|티스토리|당근|토스|블라인드|에브리타임","글로벌 검색·소셜":"Google 검색|Google 디스플레이|Google 쇼핑|Google 앱 광고|YouTube|Instagram|Facebook|Meta Audience Network|Threads|TikTok|X (Twitter)|LinkedIn|Pinterest|Reddit|Snapchat|Microsoft Bing|LINE|WeChat|Weibo|Baidu|Yahoo! JAPAN","쇼핑·배달":"쿠팡|11번가|G마켓|옥션|SSG.COM|카카오쇼핑|오늘의집|무신사|지그재그|에이블리|올리브영|배달의민족|요기요|Amazon|Shopee|Lazada|Rakuten","영상·음악·앱":"넷플릭스|티빙|웨이브|Spotify|팟캐스트|Apple Ads|Google Play|AdMob|AppLovin|Unity Ads|크리테오|모비온|애드핏","자체·제휴·오프라인":"자사 웹사이트|자사 앱|자사 쇼핑몰|이메일|SMS·LMS|앱 푸시|제휴 사이트|언론사|커뮤니티|인플루언서 채널|TV|라디오|신문·잡지|지하철|버스|옥외 전광판|매장|전시·행사|광고 매체 없음|기타 매체"}}
  const dimensions=Object.keys(catalog)
- const selectors=dimensions.map((key,i)=>{
-  const label=document.createElement('label')
-  label.textContent=key
-  const input=document.createElement('select')
-  input.id='kDim'+i
-  input.autocomplete='off'
-  input.add(new Option('미분류','미분류'))
-  for(const [group,items] of Object.entries(catalog[key])){
-   const options=document.createElement('optgroup')
-   options.label=group
-   for(const item of items.split('|'))options.append(new Option(item,item))
-   input.append(options)
+function categoryBox(key,i,filterOnly){
+ const root=document.createElement('div')
+ root.className='categoryBox'
+ const id=(filterOnly?'kFacet':'kDim')+i
+ const placeholder=filterOnly?'전체 '+key:'검색 또는 직접 입력'
+ root.innerHTML=`<label for="${id}">${key}</label>
+ <div class="catField"><input id="${id}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}List" placeholder="${placeholder}" autocomplete="off" spellcheck="false" maxlength="40">
+ <button type="button" aria-label="${key} 목록 열기" tabindex="-1">⌄</button></div>
+ <div class="catPopup" hidden><div id="${id}List" role="listbox" aria-label="${key} 선택"></div><small role="status"></small></div>`
+ const input=root.querySelector('input'),toggle=root.querySelector('button'),popup=root.querySelector('.catPopup')
+ const list=popup.firstElementChild,status=popup.lastElementChild
+ const base=Object.entries(catalog[key]).flatMap(([g,s])=>s.split('|').map(value=>({g,value})))
+ const normalize=s=>s.toLowerCase().replace(/[\s._·-]/g,'')
+ const clean=s=>s.trim().replace(/\s+/g,' ')
+ let available=[],selected='',previous='',index=-1,shown=[]
+ const choices=()=>{
+  if(filterOnly)return available.map(value=>({g:'',value}))
+  const extras=[...new Set(records.map(row=>row.tags[i]))].filter(x=>x!=='미분류'&&!base.some(b=>b.value===x))
+  return [...extras.map(value=>({g:'직접 입력한 항목',value})),...base]
+ }
+ const matching=raw=>choices().find(o=>normalize(o.value)===normalize(raw))?.value
+ const valid=s=>/^[\p{L}\p{N}][\p{L}\p{N} ._·()&+/-]*$/u.test(s)&&!/\d{7}/.test(s.replace(/\D/g,''))
+ function close(){
+  input.setAttribute('aria-expanded','false')
+  input.removeAttribute('aria-activedescendant')
+  popup.hidden=true
+  list.replaceChildren()
+  status.textContent=''
+  index=-1
+ }
+ function commit(value){
+  previous=selected=value
+  input.value=value
+  close()
+  if(filterOnly)filters()
+ }
+ function highlight(j){
+  if(!shown.length)return
+  index=(j+shown.length)%shown.length
+  const els=list.querySelectorAll('[role=option]')
+  els.forEach((e,n)=>e.setAttribute('aria-selected',n===index))
+  const active=els[index]
+  input.setAttribute('aria-activedescendant',active.id)
+  active.scrollIntoView({block:'nearest'})
+ }
+ function show(raw=''){
+  const q=normalize(raw),term=clean(raw)
+  shown=choices().filter(({g,value})=>normalize(value).includes(q)||normalize(g).includes(q))
+  const count=shown.length
+  if(!term)shown.unshift({g:'',value:'',caption:filterOnly?placeholder:'미분류'})
+  if(!filterOnly&&term&&!matching(term)&&valid(term))shown.push({g:'',value:term,caption:`＋ “${term}” 직접 입력`})
+  index=-1
+  list.replaceChildren()
+  let heading=''
+  shown.forEach(({g,value,caption},j)=>{
+   if(g&&heading!==g){
+    const title=document.createElement('div')
+    title.className='catHeading'
+    title.textContent=g
+    list.append(title)
+   }
+   heading=g
+   const option=document.createElement('div')
+   option.id=id+'Opt'+j
+   option.setAttribute('role','option')
+   option.setAttribute('aria-selected',String(value===selected))
+   option.textContent=caption||value
+   if(caption&&value)option.className='catNew'
+   option.onclick=()=>commit(value)
+   list.append(option)
+  })
+  input.removeAttribute('aria-activedescendant')
+  input.setAttribute('aria-expanded','true')
+  popup.hidden=false
+  const rect=input.getBoundingClientRect()
+  popup.classList.toggle('catUp',rect.bottom>innerHeight-265&&rect.top>265)
+  status.textContent=filterOnly?(count?count+'개 항목':'일치하는 기록이 없어요.'):(term&&!valid(term)&&!matching(term)?'개인정보 없이 짧은 분류명을 입력하세요.':count+'개 일치 · 목록에 없으면 직접 입력하세요.')
+  list.scrollTop=0
+ }
+ input.onfocus=()=>{previous=input.value;input.select();show()}
+ input.onclick=()=>{if(popup.hidden){previous=input.value;input.select();show()}}
+ input.oninput=()=>{if(popup.hidden)previous=selected;show(input.value)}
+ input.onblur=()=>{
+  if(filterOnly)input.value=selected
+  else {input.value=matching(input.value)||clean(input.value);selected=input.value}
+  close()
+ }
+ root.onmousedown=e=>{if(e.target!==input&&e.target.tagName!=='LABEL')e.preventDefault()}
+ toggle.onclick=()=>{
+  if(!popup.hidden){close();return}
+  input.focus()
+  input.select()
+  show()
+ }
+ input.onkeydown=e=>{
+  if(e.isComposing||e.keyCode===229)return
+  if(e.key==='Escape'&&!popup.hidden){e.preventDefault();input.value=filterOnly?selected:previous;close()}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault()
+   if(popup.hidden)show()
+   highlight(index<0?(e.key==='ArrowDown'?0:shown.length-1):index+(e.key==='ArrowDown'?1:-1))
   }
-  label.append(input)
-  editor.append(label)
-  const tool=document.createElement('label')
-  tool.textContent=key
-  const facet=document.createElement('select')
-  facet.id='kFacet'+i
-  facet.onchange=()=>filters()
-  tool.append(facet)
-  $('#kAll').before(tool)
+  if(e.key==='Enter'&&!popup.hidden){
+   e.preventDefault()
+   if(index>=0)commit(shown[index].value)
+   else if(!input.value.trim())commit('')
+   else if(matching(input.value))commit(matching(input.value))
+   else if(shown.length===1||(!filterOnly&&shown.length===2&&shown.at(-1).caption))commit(shown[0].value)
+   else if(!filterOnly&&valid(clean(input.value)))commit(clean(input.value))
+  }
+ }
+ return {root,get value(){return filterOnly?selected:matching(input.value)||clean(input.value)||'미분류'},
+  set value(x){selected=x;input.value=x;previous=x;close()},
+  setOptions(values){available=[...new Set(values)];if(!available.includes(selected))this.value=''},
+  isValid(){return !!matching(input.value)||valid(this.value)}}
+}
+ const selectors=dimensions.map((key,i)=>{
+  const input=categoryBox(key,i,false),facet=categoryBox(key,i,true)
+  editor.append(input.root)
+  $('#kAll').before(facet.root)
   return {input,facet,key}
  })
  const examples=[
@@ -94,7 +192,7 @@
   if(reset)filter.value=sub.value=from.value=to.value=''
   selectors.forEach(({facet,key},i)=>{
    if(reset)facet.value=''
-   option(facet,dataset().map(r=>r.tags[i]).sort((a,b)=>a.localeCompare(b,'ko')),'전체 '+key)
+   facet.setOptions(dataset().map(r=>r.tags[i]).sort((a,b)=>a.localeCompare(b,'ko')))
   })
   option(filter,dataset().map(r=>r.c),'전체 캠페인')
   option(sub,dataset().filter(r=>!filter.value||filter.value===r.c).map(r=>r.s),'전체 소재')
@@ -108,7 +206,7 @@
  function clearEntry(){
   editing=null
   names.forEach(el=>el.value='')
-  selectors.forEach(({input})=>input.selectedIndex=0)
+  selectors.forEach(({input})=>input.value='')
   date.value=today
   $('#kMessage').textContent=''
   $('#kSave').textContent='KPI에 실적 추가'
@@ -134,6 +232,8 @@
   if(opt.some(x=>!/^\d{0,13}$/.test(x)))return '재구매 매출과 원가는 0 이상의 정수로 입력하세요.'
   const v=values.concat(opt.map(x=>x===''?null:Number(x)))
   if(v[11]!==null&&(v[5]===null||v[11]>v[5]))return '총매출을 입력하고 재구매 매출이 총매출 이하인지 확인하세요.'
+  const invalid=selectors.find(({input})=>!input.isValid())
+  if(invalid)return invalid.key+' 항목에는 개인정보 없이 문자로 시작하는 공개용 별칭을 입력하세요.'
   const row={date:date.value,c,s,v,tags:selectors.map(({input})=>input.value)}
   if(records.some(r=>r!==editing&&r.date===row.date&&c===r.c&&s===r.s&&r.tags.every((x,i)=>x===row.tags[i])))return '같은 날짜·캠페인·소재·분류의 기록이 있어요. KPI 대시보드에서 수정하세요.'
   if((sample||mixed)&&!confirm('예시 수치가 포함되어 있어요. 이대로 입력 기록에 추가할까요?'))return '추가를 취소했어요.'
