@@ -62,3 +62,22 @@ header #exportImage:focus-visible { outline: 3px solid #7040ed; outline-offset: 
   header #exportPdf svg,
   header #exportImage svg { width: 17px; height: 17px; }
 }
+/* 추가 지표를 핵심 지표와 같은 공간·같은 카드 디자인으로 */
+.extrasHeading { display: flex; align-items: center; gap: 12px; margin: 24px 0 12px; }
+.extrasHeading h3 { margin: 0; font-size: 17px; font-weight: 800; color: #6b5ca5; white-space: nowrap; }
+.extrasHeading::after { content: ""; flex: 1; height: 1px; background: #e3ddf5; }
+#extras .metric { border: 0; }
+#extras .metric span { color: inherit; opacity: .85; }
+#extras .metric strong { margin-top: 18px; max-width: 74%; }
+#extras .metric img { width: min(27%, 92px); }
+#extras .metric:nth-child(1) { background: #d0f2ff; color: #075e7a; }
+#extras .metric:nth-child(2) { background: #ffe9f1; color: #a4133c; }
+#extras .metric:nth-child(3) { background: #cff5e9; color: #05614a; }
+#extras .metric:nth-child(4) { background: #eae2ff; color: #5423bf; }
+#extras .metric:nth-child(5) { background: #fff0bd; color: #85510b; }
+#extras .metric:nth-child(6) { background: #ffe4d6; color: #ad411b; }
+@media (max-width: 640px) {
+  .extrasHeading { margin: 18px 0 10px; }
+  #extras .metric strong { max-width: 100%; margin-top: 12px; }
+  #extras .metric img { width: 30%; }
+}
