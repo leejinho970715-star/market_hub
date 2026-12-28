@@ -91,3 +91,6 @@ footer>.credits+*{flex-shrink:0}
 @media(min-width:681px) and (max-width:950px){
  #demo .demo{width:min(100%,560px);margin:auto}
 }
+
+footer a[href="#faq"]{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:#f1edff;color:#6334d7;font-weight:650;padding:12px;min-height:44px;text-decoration:none}
+footer a[href="#faq"]:hover{background:#e3dbff}
