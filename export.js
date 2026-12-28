@@ -24,14 +24,14 @@
   };
 
   const capture = async () => {
-    if (typeof window.html2canvas !== 'function') throw new Error('html2canvas를 불러오지 못했습니다.');
+    if (!window.htmlToImage) throw new Error('html-to-image를 불러오지 못했습니다.');
     const target = document.querySelector('.layout');
     if (!target) throw new Error('캡처할 대시보드 영역을 찾지 못했습니다.');
     const height = target.scrollHeight;
     const scale = height > 6000 ? 1 : 1.5;
-    return window.html2canvas(target, {
+    return window.htmlToImage.toCanvas(target, {
       backgroundColor: '#f6f7fb',
-      scale,
+      pixelRatio: scale, skipFonts: true, cacheBust: false,
       useCORS: true,
       logging: false,
       windowWidth: document.documentElement.clientWidth,
@@ -92,7 +92,7 @@
       await task();
     } catch (error) {
       console.error(error);
-      window.alert('저장에 실패했어요. 잠시 후 다시 시도해 주세요.');
+      window.alert('저장에 실패했어요. 잠시 후 다시 시도해 주세요. (' + (error && error.message ? error.message : error) + ')');
     } finally {
       button.innerHTML = original;
       button.removeAttribute('aria-busy');
