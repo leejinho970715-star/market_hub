@@ -130,15 +130,49 @@ metrics.forEach((m,i)=>{
  el.onclick=()=>openDialog('계산법 보기',explain(i))
  $(i<5?'#cards':'#extras').append(el)
 })
+let adFlow=[]
 function flow(){
- $('#flow').replaceChildren()
- for(let i=0;i<4;i++){
-  const v=values[i],r=ratio(v,values[$('#basis').selectedIndex?0:i-1])
-  const width=v===null||!v?0:Math.max(1,100*v/Math.max(...values.slice(0,4),1))
-  $('#flow').insertAdjacentHTML('beforeend','<div><span>'+['노출','클릭','랜딩 조회','구매'][i]+'</span><div class="track"><div style="width:'+width+'%"></div></div><b>'+(v===null?'—':format(v))+'</b><span>'+(i?display(r):'기준')+'</span></div>')
+ const bars=$('#barsView').getAttribute('aria-pressed')==='true'
+ const simulated=$('#flowSource').selectedIndex===1
+ const data=simulated?adFlow:values.slice(0,4)
+ const labels=['광고 노출','링크 클릭','랜딩 조회','광고 구매']
+ const total=$('#basis').selectedIndex===1
+ const max=Math.max(1,...data)
+ const width=v=>v===null?0:100*v/max
+ const funnelWidth=v=>v===null?null:v===0?0:26+74*Math.log1p(v)/Math.log1p(max)
+ const widths=data.map(funnelWidth)
+ const rates=data.map((v,i)=>ratio(v,data[total?0:i-1]))
+ const area=$('#flow'), funnel=$('#funnel')
+ area.hidden=!bars
+ funnel.hidden=bars
+ area.innerHTML=bars?data.map((v,i)=>`<div><span>${['노출','클릭','랜딩 조회','구매'][i]}</span><div class="track"><div style="width:${width(v)}%"></div></div><b>${v===null?'—':format(v)}</b><span>${i?display(rates[i]):'기준'}</span></div>`).join(''):''
+ funnel.innerHTML=bars?'':data.map((v,i)=>{
+  const prev=data[i-1],ready=i&&v!==null&&prev!==null
+  const change=ready?v-prev:null
+  const delta=!i?'시작 단계':!ready?'비교 불가':change===0?'직전과 동일':`직전보다 ${format(Math.abs(change))} ${change>0?'증가':'감소'}`
+  const top=widths[i]??0
+  const bottom=i===3?top*.72:(widths[i+1]??top)
+  const inset=(100-top)/2,end=(100-bottom)/2
+  return `<div class="fnRow">
+   <div class="fnShape" aria-hidden="true">
+    ${v===null||v===0?`<em>${v===null?'미입력':'0'}</em>`:`<div style="clip-path:polygon(${inset}% 0,${100-inset}% 0,${100-end}% 100%,${end}% 100%)"></div><b>0${i+1}</b>`}
+   </div>
+   <div class="fnMetric"><div><span>${labels[i]}</span><b>${v===null?'—':format(v)+fields[i][1]}</b></div>
+    <div><strong>${i?display(rates[i]):'기준'}</strong><small>${delta}</small></div>
+   </div>
+  </div>`
+ }).join('')
+ $('#flowSummary').textContent='노출 대비 구매율  '+display(ratio(data[3],data[0]))
+ const rising=data.some((v,i)=>i&&data[i-1]!==null&&v!==null&&v>data[i-1])
+ $('#flowNote').textContent=[simulated?'광고 슬라이더 값을 사용해요. 랜딩 조회는 입력값을 유지해요.':'',rising?'직전보다 큰 단계가 있어요. 집계 범위와 기간을 확인하세요.':'',bars?'':'작은 단계도 보이도록 폭은 로그 눈금에 최소 너비를 더했어요. 단계별 차이는 고유 이탈자 수와 다를 수 있어요.'].filter(Boolean).join(' ')
+}
+$('#basis').onchange=$('#flowSource').onchange=flow
+for(const btn of document.querySelectorAll('.flowTabs button')){
+ btn.onclick=()=>{
+  for(const item of document.querySelectorAll('.flowTabs button'))item.setAttribute('aria-pressed',String(item===btn))
+  flow()
  }
 }
-$('#basis').onchange=flow
 function createRevenueLab(){
  const lab=document.createElement('section')
  lab.className='box'
@@ -283,6 +317,7 @@ function createAdLab(){
  <small>${fields[n][0]} ÷ ${fields[d][0]}${scale(kpis[j])===1?'':' × '+format(scale(kpis[j]))}</small>
  ${['기준','조정'].map(t=>`<div class="ad-value">${t}<div class="ad-bar" aria-hidden="true"><div></div></div><strong></strong></div>`).join('')}</article>`).join('')}</div>
  </div>
+ <a href="#purchaseFlow" id="showAdFlow">광고 조정값으로 퍼널 보기 ↓</a>
  <small class="ad-note" role="status"></small>
  <small>기준의 0~200%까지 조절할 수 있어요. 비율 차이는 %p로, 비용 차이는 원으로 표시해요. 비용은 줄어들면 초록색으로 표시해요. 분모가 0이거나 입력값이 없으면 —로 표시해요.</small>`
  $('#cards').after(panel)
@@ -298,6 +333,8 @@ function createAdLab(){
    label.querySelector('output').textContent=caption
    slider.setAttribute('aria-valuetext',caption)
   })
+  adFlow=scenario.slice(0,4)
+  if($('#flowSource').selectedIndex===1)flow()
   charts.forEach((chart,j)=>{
    const m=kpis[j],base=result(m),next=ratio(scenario[m[2]],scenario[m[3]],scale(m))
    const max=Math.max(base,next)
@@ -330,6 +367,10 @@ function createAdLab(){
 }
 const resetRevenueLab=createRevenueLab()
 const resetAdLab=createAdLab()
+$('#showAdFlow').onclick=()=>{
+ $('#flowSource').selectedIndex=1
+ $('#funnelView').click()
+}
 function update(){
  resetRevenueLab()
  resetAdLab()

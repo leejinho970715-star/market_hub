@@ -148,3 +148,42 @@ header .guide,#export{flex:none;width:max-content;min-width:112px;height:48px;pa
  header{gap:5px}
  header .guide,#export{min-width:70px;padding:0 6px;font-size:13px}
 }
+
+#purchaseFlow{container-type:inline-size;scroll-margin-top:18px;font-variant-numeric:tabular-nums}
+#purchaseFlow .heading,.flowOptions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.flowTabs{display:flex;gap:3px;padding:4px;background:#f1eff9;border-radius:14px}
+#purchaseFlow .flowTabs button{padding:0 16px;min-height:36px;color:#5d5975;border-radius:11px;font-weight:650}
+#purchaseFlow .flowTabs button[aria-pressed=true]{background:#6840d8;color:white;box-shadow:0 2px 5px #5132b628}
+.flowOptions{justify-content:flex-end;margin:0 0 16px}
+#purchaseFlow select{font-size:14px;min-height:40px;padding:7px 10px;border-radius:11px;border:1px solid #e0deee;background:#fff}
+#showAdFlow{display:inline-flex;align-items:center;min-height:42px;color:#5e38bf;font-weight:650;font-size:14px;margin-top:8px}
+#showAdFlow:hover{text-decoration:underline}
+.fnRow{display:grid;grid-template-columns:43% minmax(0,1fr);gap:5%;padding:2px 0;--tone:#643bd6;--light:#986cff;--wash:#f0eaff;--ink:#5325ad}
+.fnRow:nth-child(2){--tone:#2063c9;--light:#4baaff;--wash:#e6f3ff;--ink:#125aa2}
+.fnRow:nth-child(3){--tone:#be5013;--light:#ff9b48;--wash:#fff0df;--ink:#974009}
+.fnRow:nth-child(4){--tone:#007b68;--light:#28b99d;--wash:#dcf8ee;--ink:#066353}
+.fnShape{position:relative;display:grid;place-items:center;min-height:82px}
+.fnShape div{position:absolute;inset:0;background:linear-gradient(115deg,var(--light),var(--tone) 77%)}
+.fnShape b{position:relative;color:white;font-size:16px;letter-spacing:.04em;text-shadow:0 1px 4px #21143866}
+.fnShape em{font:600 13px P,sans-serif;color:#66627a}
+.fnMetric{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.fnMetric>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.fnMetric>div+div{align-items:flex-end;text-align:right}
+.fnMetric span,.fnMetric small{font-size:14px;color:#65617b}
+.fnMetric b{font-size:20px;color:var(--ink);font-weight:690}
+.fnMetric strong{font-size:14px;padding:4px 9px;background:var(--wash);color:var(--ink);border-radius:9px;font-weight:650}
+#flowSummary{background:#f3efff;color:#5932b4;font-size:16px;font-weight:680;border-radius:12px;padding:13px 16px;margin-top:16px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+#flowNote{font-size:13px;color:var(--muted);line-height:1.55;margin:10px 0 0}
+#flowNote:empty{display:none}
+@container(max-width:560px){
+ .fnRow{grid-template-columns:33% minmax(0,1fr);gap:4%}
+ .fnMetric{display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:stretch;padding:10px 0}
+ .fnMetric>div,.fnMetric>div+div{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}
+ .fnMetric span,.fnMetric small,.fnMetric strong{font-size:12px}
+ .fnMetric b{font-size:16px}
+ .fnMetric strong{padding:3px 5px}
+ .fnShape b{font-size:12px}
+ .flowOptions{justify-content:space-between}
+ #purchaseFlow select{font-size:13px;padding:6px 4px}
+ #purchaseFlow .flowTabs button{padding:0 11px}
+}
