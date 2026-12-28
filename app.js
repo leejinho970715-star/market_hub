@@ -141,15 +141,17 @@ function flow(){
  const width=v=>v===null?0:100*v/max
  const funnelWidth=v=>v===null?null:v===0?0:26+74*Math.log1p(v)/Math.log1p(max)
  const widths=data.map(funnelWidth)
- const rates=data.map((v,i)=>ratio(v,data[total?0:i-1]))
+ const percent=(n,d)=>n===null||!d?null:n*100/d
+ const rates=data.map((v,i)=>percent(v,data[total||!i?0:i-1]))
+ const amount=i=>data[i]===null?'—':format(data[i])+fields[i][1]
  const area=$('#flow'), funnel=$('#funnel')
  area.hidden=!bars
  funnel.hidden=bars
- area.innerHTML=bars?data.map((v,i)=>`<div><span>${['노출','클릭','랜딩 조회','구매'][i]}</span><div class="track"><div style="width:${width(v)}%"></div></div><b>${v===null?'—':format(v)}</b><span>${i?display(rates[i]):'기준'}</span></div>`).join(''):''
+ area.innerHTML=bars?data.map((v,i)=>`<div><span>${['노출','클릭','랜딩 조회','구매'][i]}</span><div class="track"><div style="width:${width(v)}%"></div></div><b>${amount(i)}</b><span>${display(rates[i])}</span></div>`).join(''):''
  funnel.innerHTML=bars?'':data.map((v,i)=>{
   const prev=data[i-1],ready=i&&v!==null&&prev!==null
   const change=ready?v-prev:null
-  const delta=!i?'시작 단계':!ready?'비교 불가':change===0?'직전과 동일':`직전보다 ${format(Math.abs(change))} ${change>0?'증가':'감소'}`
+  const delta=!i?'시작 단계':!ready?'직전 비교 불가':`직전 대비 ${format(Math.abs(change))} ${change===0?'변동':change>0?'증가':'감소'} (${display(percent(Math.abs(change),prev))})`
   const top=widths[i]??0
   const bottom=i===3?top*.72:(widths[i+1]??top)
   const inset=(100-top)/2,end=(100-bottom)/2
@@ -157,12 +159,13 @@ function flow(){
    <div class="fnShape" aria-hidden="true">
     ${v===null||v===0?`<em>${v===null?'미입력':'0'}</em>`:`<div style="clip-path:polygon(${inset}% 0,${100-inset}% 0,${100-end}% 100%,${end}% 100%)"></div><b>0${i+1}</b>`}
    </div>
-   <div class="fnMetric"><div><span>${labels[i]}</span><b>${v===null?'—':format(v)+fields[i][1]}</b></div>
-    <div><strong>${i?display(rates[i]):'기준'}</strong><small>${delta}</small></div>
+   <div class="fnMetric"><span>${labels[i]}</span>
+    <div><b>${amount(i)}</b><strong>${display(rates[i])}</strong></div>
+    <small>${delta}</small>
    </div>
   </div>`
  }).join('')
- $('#flowSummary').textContent='노출 대비 구매율  '+display(ratio(data[3],data[0]))
+ $('#flowSummary').textContent=`노출 ${amount(0)} → 구매 ${amount(3)} (${display(percent(data[3],data[0]))})`
  const rising=data.some((v,i)=>i&&data[i-1]!==null&&v!==null&&v>data[i-1])
  $('#flowNote').textContent=[simulated?'광고 슬라이더 값을 사용해요. 랜딩 조회는 입력값을 유지해요.':'',rising?'직전보다 큰 단계가 있어요. 집계 범위와 기간을 확인하세요.':'',bars?'':'작은 단계도 보이도록 폭은 로그 눈금에 최소 너비를 더했어요. 단계별 차이는 고유 이탈자 수와 다를 수 있어요.'].filter(Boolean).join(' ')
 }
@@ -370,6 +373,7 @@ const resetAdLab=createAdLab()
 $('#showAdFlow').onclick=()=>{
  $('#flowSource').selectedIndex=1
  $('#funnelView').click()
+ requestAnimationFrame(()=>$('#purchaseFlow').scrollIntoView({block:'start'}))
 }
 function update(){
  resetRevenueLab()

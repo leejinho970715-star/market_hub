@@ -166,9 +166,9 @@ header .guide,#export{flex:none;width:max-content;min-width:112px;height:48px;pa
 .fnShape div{position:absolute;inset:0;background:linear-gradient(115deg,var(--light),var(--tone) 77%)}
 .fnShape b{position:relative;color:white;font-size:16px;letter-spacing:.04em;text-shadow:0 1px 4px #21143866}
 .fnShape em{font:600 13px P,sans-serif;color:#66627a}
-.fnMetric{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.fnMetric>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.fnMetric>div+div{align-items:flex-end;text-align:right}
+.fnMetric{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:5px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;padding:8px 0}
+.fnMetric>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.fnMetric small{grid-column:1/-1;text-align:right}
 .fnMetric span,.fnMetric small{font-size:14px;color:#65617b}
 .fnMetric b{font-size:20px;color:var(--ink);font-weight:690}
 .fnMetric strong{font-size:14px;padding:4px 9px;background:var(--wash);color:var(--ink);border-radius:9px;font-weight:650}
@@ -177,8 +177,11 @@ header .guide,#export{flex:none;width:max-content;min-width:112px;height:48px;pa
 #flowNote:empty{display:none}
 @container(max-width:560px){
  .fnRow{grid-template-columns:33% minmax(0,1fr);gap:4%}
- .fnMetric{display:flex;flex-direction:column;justify-content:center;gap:6px;align-items:stretch;padding:10px 0}
- .fnMetric>div,.fnMetric>div+div{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}
+ .fnMetric{grid-template-columns:1fr;gap:4px}
+ .fnMetric>div{justify-content:flex-start;gap:5px}
+ .fnMetric small{text-align:left}
+ #flow>div{grid-template-columns:55px minmax(20px,1fr) minmax(65px,auto) minmax(48px,auto);font-size:13px}
+ #flowSummary{font-size:14px;padding:12px 6px}
  .fnMetric span,.fnMetric small,.fnMetric strong{font-size:12px}
  .fnMetric b{font-size:16px}
  .fnMetric strong{padding:3px 5px}
