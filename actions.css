@@ -25,8 +25,8 @@ body:not(#home) .choices button:hover{background:#e3dbff}
 .categoryBox:focus-within{z-index:12}
 .catField{position:relative;min-width:0}
 #home .catField input{padding-right:42px;height:44px;min-width:0;text-overflow:ellipsis}
-#home .catField button{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;min-height:34px;height:34px;border-radius:8px;padding:0;border:0;font-size:0;line-height:0;gap:0;background:#f0f1f3;color:#111}
-#home .catField button::before{content:"";display:block;width:12px;height:7px;background:currentColor;clip-path:polygon(0 0,19% 0,50% 61%,81% 0,100% 0,50% 100%)}
+#home .catField button{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;min-height:34px;height:34px;border-radius:8px;padding:0;border:0;font-size:0;line-height:0;gap:0;background:#eef0f2;color:#000}
+#home .catField button::before{content:"";position:absolute;inset:0;margin:auto;display:block;width:12px;height:8px;background:currentColor;clip-path:polygon(0 0,19% 0,50% 61%,81% 0,100% 0,50% 100%)}
 #home .catField button:hover{background:#e2e4e8}
 #home .catField input[aria-expanded="true"]+button::before{transform:rotate(180deg)}
 .catPopup{position:absolute;top:calc(100% + 5px);left:0;width:100%;border:1px solid #ded7fb;background:#fff;border-radius:14px;box-shadow:0 12px 34px #27165724;overflow:hidden;z-index:2}
