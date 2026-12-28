@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'self' about: blob:; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>market_hub | 마케팅 성과 대시보드 · CTR, LPV율, CVR, AOV, ROAS 계산기</title>
 <meta name="description" content="노출, 클릭, 방문, 문의, 주문, 광고비와 매출을 입력해 CTR, LPV율, CVR, AOV, ROAS를 자동 계산하세요. 계산식과 전환 흐름을 확인하고 CSV로 저장할 수 있습니다.">
@@ -32,7 +32,7 @@
 <script defer src="metric-hints.js"></script>
 <link rel="stylesheet" href="kpi.css?v=live1">
 <script defer src="kpi.js?v=live1"></script>
-<link rel="stylesheet" href="actions.css?v=arrows2">
+<link rel="stylesheet" href="actions.css?v=arrows3"><link rel="stylesheet" href="export.css?v=export1">
 </head>
 <body id="home">
 <nav aria-label="주 메뉴">
@@ -47,7 +47,7 @@
 <header>
 <a class="brand" href="./">market<span>_hub</span></a>
 <button data-icon="book" class="guide" data-lex aria-haspopup="dialog">용어 사전</button>
-<button data-icon="download" id="export">CSV 저장</button>
+<button data-icon="download" id="export">CSV 저장</button><button data-icon="download" id="exportPdf" type="button">PDF 저장</button><button data-icon="download" id="exportImage" type="button">이미지 저장</button>
 </header>
 <noscript>자동 계산을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
 <div class="layout">
@@ -95,5 +95,5 @@
 </footer>
 </main>
 <dialog aria-labelledby="title"><div class="heading"><h2 id="title"></h2><button data-icon="close" aria-label="닫기" id="close"></button></div><div id="details"></div></dialog>
-</body>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script defer src="export.js?v=export1"></script></body>
 </html>
