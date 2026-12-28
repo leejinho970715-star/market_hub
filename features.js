@@ -10,6 +10,28 @@
   const buttons = document.querySelectorAll('.compare button')
   const panel = document.querySelector('#comparison')
   const percent = value => value.toFixed(2) + '%'
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let chart
+  function clearChart() {
+    chart?.revert()
+    chart = null
+  }
+  function animateChart() {
+    clearChart()
+    if (reduced.matches || !window.gsap || !window.ScrollTrigger) return
+    chart = gsap.context(() => {
+      // The computed width stays intact; animate only the visible fraction.
+      gsap.timeline({scrollTrigger: {
+        trigger: panel, start: 'top 88%', toggleActions: 'play none none reset'
+      }})
+        .from(panel.querySelectorAll('i'), {
+          scaleX: 0, duration: 1.05, stagger: .12, ease: 'power2.out'
+        })
+        .from(panel.querySelector('p'), {opacity: 0, y: 8, duration: .4}, '-=.38')
+    }, panel)
+    ScrollTrigger.refresh()
+  }
+  reduced.addEventListener('change', animateChart)
   function render(mode) {
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === mode))
     const groups = new Map()
@@ -23,6 +45,7 @@
     const scores = Array.from(groups, ([label, values]) => ({
       label, score: values.revenue / values.cost * 100
     })).sort((a, b) => b.score - a.score)
+    clearChart()
     panel.replaceChildren()
     for (const { label, score } of scores) {
       const row = document.createElement('div')
@@ -35,6 +58,7 @@
       ? '신규 유입 캠페인에서 피드 B의 ROAS는 릴스 A보다 약 80%p 높아요.'
       : '장바구니 리타기팅은 광고비 1원당 약 3.98원의 전환매출을 냈어요.'
     panel.append(note)
+    animateChart()
   }
   buttons.forEach((button, i) => button.addEventListener('click', () => render(i)))
   render(0)

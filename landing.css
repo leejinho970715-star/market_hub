@@ -121,8 +121,6 @@ footer a[href="#faq"]:hover{background:#e3dbff}
 #comparison i{display:block;background:#7953ee;border-radius:inherit;height:100%;transform-origin:left}
 #comparison>div:nth-child(even) i{background:#31bda1}
 #features #comparison p{font-size:15px;color:#503591;padding:14px 16px;border-radius:14px;background:#f5f2ff}
-@media(prefers-reduced-motion:no-preference){#comparison i{animation:growBar .5s ease-out}}
-@keyframes growBar{from{transform:scaleX(0)}}
 .file-feature{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:40px 5%;gap:42px;border-radius:30px;background:#f8f7fc}
 #features .file-feature h3{font-size:26px;margin:0 0 10px}
 .file-feature p{max-width:610px}

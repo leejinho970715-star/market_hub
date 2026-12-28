@@ -17,7 +17,16 @@
     reveal('.metric',.035);reveal('.insight, #analysis .box:not(.insight)',0)
     return
    }
-   reveal('.block h2,.team article,#faq details,.end h2,.end .cta')
+   reveal('.block:not(#features) h2,.team article,#faq details,.end h2,.end .cta')
+   const entrance=trigger=>({trigger,start:'top 91%',toggleActions:'play none none reset'})
+   gsap.from('.feature-copy > *',{scrollTrigger:entrance('.feature-copy'),
+    y:22,opacity:0,duration:.58,stagger:.085,ease:'power3.out'})
+   gsap.timeline({scrollTrigger:entrance('.preview-wrap')})
+    .from('.kpi-preview',{y:24,opacity:0,scale:.97,duration:.55,ease:'power3.out'})
+    .from('.preview-totals > div',{y:14,opacity:0,stagger:.09,duration:.46,ease:'back.out(1.5)'},.18)
+   gsap.timeline({scrollTrigger:entrance('.file-feature')})
+    .from('.file-feature > div:first-child',{y:20,opacity:0,duration:.55})
+    .from('.file-types span',{y:26,opacity:0,scale:.78,stagger:.11,duration:.62,ease:'back.out(1.65)'},.1)
    const demo=document.querySelector('.demo')
    gsap.from(demo,{y:36,rotation:2,opacity:0,duration:.82,ease:'back.out(1.3)',scrollTrigger:{trigger:demo,start:'top 90%',toggleActions:'play none none reset'}})
    gsap.from('.demo b,#question,#answer,.choices',{y:12,opacity:0,stagger:.16,scrollTrigger:{trigger:demo,start:'top 83%',toggleActions:'play none none reset'}})
