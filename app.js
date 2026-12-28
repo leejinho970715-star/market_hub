@@ -219,7 +219,7 @@ function createAdLab(){
  panel.className='box'
  panel.setAttribute('aria-label','광고 성과 시뮬레이션')
  const ids=[0,1,3,7,6]
- const kpis=['CTR','CVR','ROAS'].map(code=>metrics.find(m=>m[0]===code))
+ const kpis=['CTR','CVR','ROAS','CPC','CPM','CPA'].map(code=>metrics.find(m=>m[0]===code))
  panel.innerHTML=`<style>
  #adLab{margin-top:22px;container-type:inline-size;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
  #adLab .heading{flex-wrap:wrap;margin-bottom:6px}
@@ -239,19 +239,24 @@ function createAdLab(){
  #adLab .ad-bar div{height:100%;border-radius:inherit;background:#989cb6}
  #adLab .ad-value:last-child .ad-bar div{background:var(--tone)}
  #adLab .ad-note{color:#994411}
- @container (min-width:540px){#adLab .ad-grid{grid-template-columns:1fr 1.25fr;gap:24px}}
+ @container (min-width:540px){#adLab .ad-grid{grid-template-columns:1fr 1.25fr;gap:24px}
+ #adLab .ad-list:first-child{position:sticky;top:20px}}
+ @container (min-width:780px){
+ #adLab .ad-grid{grid-template-columns:minmax(190px,1fr) minmax(0,2.6fr);gap:18px}
+ #adLab .ad-list:last-child{grid-template:repeat(3,auto)/repeat(2,minmax(0,1fr));grid-auto-flow:column}
+ }
  </style>
  <div class="heading"><h2>광고 성과 시뮬레이션</h2><button type="button">광고 기준값 복원</button></div>
  <small>슬라이더로 광고 실적을 바꿔 보세요. 원본은 유지되고 각 지표의 두 막대는 같은 눈금을 사용해요.</small>
  <div class="ad-grid">
  <div class="ad-list">${ids.map(i=>`<label><span class="ad-row">${fields[i][0]}<output></output></span><input type="range" min="0" max="200" aria-label="${fields[i][0]} 조절"><small></small></label>`).join('')}</div>
- <div class="ad-list" aria-live="polite">${kpis.map(([code,name,n,d],j)=>`<article style="--tone:${['#6841d9','#ba501b','#087962'][j]}">
+ <div class="ad-list" aria-live="polite">${kpis.map(([code,name,n,d],j)=>`<article style="--tone:${['#6841d9','#ba501b','#087962','#2464ba','#a23579','#0c7285'][j]}">
  <div class="ad-row"><b>${code} · ${name}</b><span></span></div>
- <small>${fields[n][0]} ÷ ${fields[d][0]} × 100</small>
+ <small>${fields[n][0]} ÷ ${fields[d][0]}${scale(kpis[j])===1?'':' × '+format(scale(kpis[j]))}</small>
  ${['기준','조정'].map(t=>`<div class="ad-value">${t}<div class="ad-bar" aria-hidden="true"><div></div></div><strong></strong></div>`).join('')}</article>`).join('')}</div>
  </div>
  <small class="ad-note" role="status"></small>
- <small>기준의 0~200%까지 조절할 수 있어요. %p는 두 비율의 차이예요. 분모가 0이거나 입력값이 없으면 —로 표시해요.</small>`
+ <small>기준의 0~200%까지 조절할 수 있어요. 비율 차이는 %p로, 비용 차이는 원으로 표시해요. 비용은 줄어들면 초록색으로 표시해요. 분모가 0이거나 입력값이 없으면 —로 표시해요.</small>`
  $('#cards').after(panel)
  const controls=[...panel.querySelectorAll('label')]
  const charts=panel.querySelectorAll('article')
@@ -271,13 +276,14 @@ function createAdLab(){
    const bars=chart.querySelectorAll('.ad-bar div')
    const labels=chart.querySelectorAll('strong')
    ;[base,next].forEach((v,k)=>{
-    labels[k].textContent=display(v)
+    labels[k].textContent=display(v,m[4])
     bars[k].style.width=(max&&v!==null?v/max*100:0)+'%'
    })
+   const cost=m[4]==='원'
    const delta=next-base,tag=chart.querySelector('span')
    const same=Math.abs(delta)<1e-10
-   tag.textContent=base===null||next===null?'비교 불가':same?'기준과 동일':(delta>0?'+':'−')+display(Math.abs(delta),'%p')
-   tag.style.color=base===null||next===null||same?'var(--muted)':delta>0?'#087962':'#b54128'
+   tag.textContent=base===null||next===null?'비교 불가':same?'기준과 동일':(delta>0?'+':'−')+display(Math.abs(delta),cost?'원':'%p')
+   tag.style.color=base===null||next===null||same?'var(--muted)':(cost?delta<0:delta>0)?'#087962':'#b54128'
   })
   panel.querySelector('.ad-note').textContent=[[1,0],[3,1]].filter(([n,d])=>scenario[d]!==null&&scenario[n]>scenario[d]).map(([n,d])=>fields[n][0]+' 값이 '+fields[d][0]+'보다 커요.').join(' ')
  }
