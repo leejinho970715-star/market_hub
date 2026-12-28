@@ -43,7 +43,9 @@
  const normalize=s=>s.toLowerCase().replace(/[\s·/.-]/g,'')
  function render(){
   const q=normalize(input.value)
-  const list=terms.filter(t=>(!active||active===t.group)&&[t.name,t.aliases,t.english].some(value=>normalize(value).includes(q)))
+  const matches=terms.filter(t=>(!active||active===t.group)&&[t.name,t.aliases,t.english].some(value=>normalize(value).includes(q)))
+  const exact=matches.filter(t=>[...t.name.split(' · '),t.english,...t.aliases.split(' ')].some(value=>normalize(value)===q))
+  const list=q&&exact.length?exact:matches
   filters.forEach((el,i)=>el.setAttribute('aria-pressed',i===active))
   dialog.querySelector('.lexCount').textContent=`${groups[active]}  ·  ${list.length}개`
   grid.innerHTML=list.map(t=>`<article style="--ink:${colors[t.group]}">${art(t.scene)}<h3>${t.name}</h3><p class="lexEnglish" lang="en">${t.english}</p><p>${t.meaning}</p><p class="lexExample"><b>예시</b> ${t.example}</p></article>`).join('')||'<p>일치하는 용어가 없어요. 다른 검색어나 전체 분류를 선택하세요.</p>'
