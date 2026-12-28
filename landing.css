@@ -125,11 +125,10 @@ footer a[href="#faq"]:hover{background:#e3dbff}
 #features .file-feature h3{font-size:26px;margin:0 0 10px}
 .file-feature p{max-width:610px}
 .file-feature a{display:inline-block;font-weight:670;color:#6030d6;margin-top:16px;padding-block:8px}
-.file-types{display:flex;isolation:isolate;padding-right:3%}
-.file-types span{position:relative;display:grid;place-items:end center;background:#d9f5ed;color:#126343;width:clamp(82px,8vw,110px);aspect-ratio:4/5;border-radius:15%;transform:rotate(-12deg);font-size:21px;font-weight:800;padding-bottom:16%;box-shadow:inset 0 3px 4px #ffffffbf,inset 0 -5px 5px #28397917,0 12px 22px #40397715}
-.file-types span::before{content:"";position:absolute;top:22%;left:24%;width:52%;height:6%;background:currentColor;opacity:.35;border-radius:6px;box-shadow:0 15px currentColor}
-.file-types span:nth-child(2){transform:translateY(-10%);z-index:1;margin-inline:-7px;background:#ffe9f1;color:#a4133c}
-.file-types span:last-child{transform:rotate(12deg);background:#d0f2ff;color:#145989}
+.file-types{display:flex;isolation:isolate;align-items:center;flex:none}
+.file-types span{display:block;width:clamp(130px,12vw,168px);filter:drop-shadow(0 10px 8px #40397724)}
+.file-types img{display:block;width:100%;height:auto}
+.file-types span:nth-child(2){transform:translateY(-9%);z-index:1;margin-inline:clamp(-18px,-1.2vw,-10px)}
 @media(max-width:1040px){
  #features{grid-template-columns:1fr;max-width:760px;gap:28px}
  .feature-copy{text-align:center}.feature-copy p{max-width:530px;margin:auto;text-wrap:balance}
@@ -146,7 +145,7 @@ footer a[href="#faq"]:hover{background:#e3dbff}
  .preview-totals div:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
  .preview-totals div:last-child b{margin:0}
  .compare button{padding-inline:9px}
- .file-types span{width:69px;font-size:17px;padding-bottom:10%}
+ .file-types span{width:min(29vw,130px)}
  .file-feature{padding:42px 15px 22px}
  #features .file-feature h3{font-size:21px}
  #features #comparison p{padding:10px;font-size:14px}
