@@ -11,6 +11,7 @@
  <label>캠페인명<input id="kCampaign" autocomplete="off" maxlength="32" placeholder="예시 · 봄맞이 행사" list="kNames"></label><datalist id="kNames"></datalist>
  <label>소재명<input id="kCreative" autocomplete="off" maxlength="32" placeholder="예시 · 영상 A" list="kAds"></label><datalist id="kAds"></datalist>`
  $('#dataForm').before(editor)
+ editor.insertAdjacentHTML('afterend','<div class="kLive"><b>실시간 KPI</b><strong id="kQuick"></strong><small id="kLiveText"></small><a href="#kpi">KPI 미리보기 ↗</a></div>')
  const extra=document.createElement('div')
  extra.className='kEntry'
  extra.innerHTML=`<b>주문 분석 · 선택 입력</b>
@@ -28,11 +29,11 @@
  menu.after(page)
  page.innerHTML=`<div class="kHero"><div><small>MARKET HUB &nbsp; / &nbsp; KPI REPORT</small><h1>마케팅 KPI 대시보드</h1><p id="kPeriod"></p></div><a href="#editor">실적 입력 ↗</a></div>
  <div class="kTools">
- <label>데이터<select id="kSource"><option>예시 데이터</option><option>입력 기록</option></select></label>
+ <label>데이터<select id="kSource"><option>예시 데이터</option><option>등록 기록</option><option>실시간 연동</option></select></label>
  <label>시작일<input type="date" id="kFrom"></label><label>종료일<input type="date" id="kTo"></label>
  <label>캠페인<select id="kFilter"></select></label><label>소재<select id="kSub"></select></label>
  <button id="kAll">전체 보기</button></div>
- <div id="kBody"></div>
+ <div id="kNotice" role="status" hidden></div><div id="kBody"></div>
  <p class="kFoot">새로고침하거나 페이지를 떠나면 기록이 사라져요. 공개용 별칭과 가상 수치만 사용하세요. 합계에 필요한 값이 하나라도 비어 있으면 해당 지표는 —로 표시해요.</p>`
  const names=['#kDate','#kCampaign','#kCreative','#kRepeat','#kCost'].map($)
  const [date,campaign,creative,repeat,cost]=names
@@ -75,6 +76,7 @@ function categoryBox(key,i,filterOnly){
   input.value=value
   close()
   if(filterOnly)filters()
+  else updateLive()
  }
  function highlight(j){
   if(!shown.length)return
@@ -136,7 +138,7 @@ function categoryBox(key,i,filterOnly){
  }
  input.onkeydown=e=>{
   if(e.isComposing||e.keyCode===229)return
-  if(e.key==='Escape'&&!popup.hidden){e.preventDefault();input.value=filterOnly?selected:previous;close()}
+  if(e.key==='Escape'&&!popup.hidden){e.preventDefault();input.value=filterOnly?selected:previous;close();if(!filterOnly)updateLive()}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
    e.preventDefault()
    if(popup.hidden)show()
@@ -181,7 +183,46 @@ function categoryBox(key,i,filterOnly){
   const sales=rev+50000,click=500+i*70+w*30
   demo.push({tags:examples[i],date:'2026-11-'+['02','09','16','23'][w],c,s,v:[18000+i*2000,click,Math.round(click*(.7+.04*i)),5+i+w,8+i+w,sales,rev,spend,null,null,null,Math.round(sales*(.22+w*.105)),Math.round(sales*.44)]})
  })
- const dataset=()=>source.selectedIndex?records:demo
+ const norm=x=>x.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
+ const sameKey=(a,b)=>a.date===b.date&&norm(a.c)===norm(b.c)&&norm(a.s)===norm(b.s)&&a.tags.every((x,i)=>norm(x)===norm(b.tags[i]))
+ let draft=null,warning='',collision=null,standalone=false
+ const dataset=()=>{
+  if(source.selectedIndex===0)return demo
+  if(source.selectedIndex===1||!draft)return records
+  if(standalone)return [draft]
+  const replaced=editing||collision
+  return [...records.filter(r=>r!==replaced),draft]
+ }
+ function updateLive(changed=true){
+  draft=null;warning='';collision=null;standalone=false
+  const filled=values.slice(0,8).some(x=>x!==null)
+  if(filled&&(!sample||editing||changed)){
+   const entry=readEntry(true)
+   if(typeof entry==='string')warning=entry
+   else{
+    draft=entry
+    collision=records.find(r=>r!==editing&&sameKey(r,draft))||null
+    standalone=draft.unnamed||Boolean(editing&&collision)||((sample||mixed)&&records.length>0&&!collision)
+   }
+  }else if(editing)warning='수치를 입력하면 수정 미리보기가 표시돼요.'
+  source.selectedIndex=draft||warning?2:records.length||!sample?1:0
+  const note=warning||(!draft?'수치를 입력하면 KPI에 바로 반영돼요. 여러 실적을 비교하려면 아래에서 추가하세요.':
+   editing&&collision?'다른 기록과 중복되어 현재 입력만 표시해요. 날짜나 분류를 확인하세요.':
+   standalone&&draft.unnamed?'현재 입력만 미리 보고 있어요. 합산하려면 캠페인명과 소재명을 입력하세요.':
+   standalone?'예시 수치가 포함되어 현재 입력만 표시해요.':
+   collision?'같은 기록이 있어 미리보기에서만 교체했어요. 기록을 변경하려면 등록 기록에서 수정하세요.':
+   editing?'수정 중인 값으로 기존 기록 1건을 대체해 계산해요.':
+   '미등록 실적 1건을 포함해 계산해요. 아래에서 실적을 추가하면 기록으로 전환돼요.')
+  $('#kLiveText').textContent=note
+  $('#kQuick').textContent=draft?'광고비 '+won(draft.v[7])+' · ROAS '+pct(draft.v[6],draft.v[7]):''
+  $('#kNotice').textContent=(sample||mixed)&&draft?'예시 수치 포함 · '+note:note
+  if(changed)$('#kMessage').textContent=''
+  filters(true)
+ }
+ $('#editor').addEventListener('input',e=>{
+  if(e.target.matches('input:not([type=range])'))updateLive()
+ })
+
  const option=(el,list,placeholder)=>{
   const old=el.value
   el.replaceChildren(new Option(placeholder,''))
@@ -199,7 +240,7 @@ function categoryBox(key,i,filterOnly){
   render()
  }
  function sync(){
-  $('#kLink').textContent='KPI 대시보드 보기 · 입력 '+records.length+'건 ↗'
+  $('#kLink').textContent='KPI 대시보드 보기 · 등록 '+records.length+'건 ↗'
   $('#kNames').innerHTML=[...new Set(records.map(r=>r.c))].map(c=>'<option>'+esc(c)+'</option>').join('')
   $('#kAds').innerHTML=[...new Set(records.map(r=>r.s))].map(c=>'<option>'+esc(c)+'</option>').join('')
  }
@@ -217,16 +258,17 @@ function categoryBox(key,i,filterOnly){
   sample=mixed=false
   values=fields.map(()=>null)
   refresh()
+  updateLive(false)
  }
  $('#kCancel').onclick=blank
  for(const btn of [$('#reset'),$('#mode')]){
   const original=btn.onclick
-  btn.onclick=()=>{const old=values;original();if(old!==values)clearEntry()}
+  btn.onclick=()=>{const old=values;original();if(old!==values){clearEntry();updateLive(false)}}
  }
- function save(){
+ function readEntry(preview=false){
   const c=campaign.value.trim(),s=creative.value.trim()
-  if(!date.checkValidity()||!c||!s)return '날짜와 캠페인명, 소재명을 입력하세요.'
-  if([c,s].some(x=>!/^([가-힣a-zA-Z0-9][가-힣a-zA-Z0-9 _().·-]*)$/.test(x)||/\d{7}/.test(x.replace(/\D/g,''))))return '개인정보 없이 한글·영문으로 짧은 별칭을 사용하세요.'
+  if(!date.checkValidity()||(!preview&&(!c||!s)))return '날짜와 캠페인명, 소재명을 입력하세요.'
+  if([c,s].filter(Boolean).some(x=>!/^([가-힣a-zA-Z0-9][가-힣a-zA-Z0-9 _().·-]*)$/.test(x)||/\d{7}/.test(x.replace(/\D/g,''))))return '개인정보 없이 한글·영문으로 짧은 별칭을 사용하세요.'
   if(!values.slice(0,8).some(n=>n!==null))return '광고 또는 주문 수치를 입력하세요.'
   const opt=[repeat,cost].map(el=>el.value.trim().replaceAll(',',''))
   if(opt.some(x=>!/^\d{0,13}$/.test(x)))return '재구매 매출과 원가는 0 이상의 정수로 입력하세요.'
@@ -234,8 +276,14 @@ function categoryBox(key,i,filterOnly){
   if(v[11]!==null&&(v[5]===null||v[11]>v[5]))return '총매출을 입력하고 재구매 매출이 총매출 이하인지 확인하세요.'
   const invalid=selectors.find(({input})=>!input.isValid())
   if(invalid)return invalid.key+' 항목에는 개인정보 없이 문자로 시작하는 공개용 별칭을 입력하세요.'
-  const row={date:date.value,c,s,v,tags:selectors.map(({input})=>input.value)}
-  if(records.some(r=>r!==editing&&r.date===row.date&&c===r.c&&s===r.s&&r.tags.every((x,i)=>x===row.tags[i])))return '같은 날짜·캠페인·소재·분류의 기록이 있어요. KPI 대시보드에서 수정하세요.'
+  const row={date:date.value,c:c||'캠페인 미지정',s:s||'소재 미지정',unnamed:!c||!s,v,tags:selectors.map(({input})=>input.value)}
+  return row
+ }
+ function save(){
+  const row=readEntry()
+  if(typeof row==='string')return row
+  const {c,s}=row
+  if(records.some(r=>r!==editing&&sameKey(r,row)))return '같은 날짜·캠페인·소재·분류의 기록이 있어요. KPI 대시보드의 등록 기록에서 수정하세요.'
   if((sample||mixed)&&!confirm('예시 수치가 포함되어 있어요. 이대로 입력 기록에 추가할까요?'))return '추가를 취소했어요.'
   if(editing)records[records.indexOf(editing)]=row
   else records.push(row)
@@ -292,7 +340,9 @@ function categoryBox(key,i,filterOnly){
  function render(){
   const rows=dataset().filter(r=>selectors.every(({facet},i)=>!facet.value||r.tags[i]===facet.value)&&(!from.value||r.date>=from.value)&&(!to.value||r.date<=to.value)&&(!filter.value||filter.value===r.c)&&(!sub.value||sub.value===r.s)).sort((a,b)=>a.date.localeCompare(b.date))
   const out=$('#kBody')
-  $('#kPeriod').textContent=(source.selectedIndex?'입력 기록':'예시 데이터')+' · '+rows.length+'건'+(rows.length?'  /  '+rows[0].date+' ~ '+rows.at(-1).date:'')
+  $('#kNotice').hidden=source.selectedIndex!==2
+  if(source.selectedIndex===2&&!draft&&!warning)$('#kNotice').textContent='아직 입력 중인 실적이 없어요. 등록 기록만 표시해요.'
+  $('#kPeriod').textContent=source.options[source.selectedIndex].textContent+' · '+rows.length+'건'+(rows.length?'  /  '+rows[0].date+' ~ '+rows.at(-1).date:'')
   if(!rows.length){
    out.innerHTML='<section class="box kWide">'+(from.value&&to.value&&from.value>to.value?'시작일을 종료일보다 앞서게 설정하세요.':'해당 조건의 실적이 없어요. 필터를 바꾸거나 전체 보기를 누르거나 실적을 추가하세요.')+' <a href="#editor">실적 입력 ↗</a></section>'
    return
@@ -310,7 +360,7 @@ function categoryBox(key,i,filterOnly){
   <section class="box"><div class="kFlex"><h2>${mode}별 ROAS</h2><select id="kSwitch" aria-label="ROAS 비교 기준">${['캠페인','소재',...dimensions].map(n=>'<option '+(n===mode?'selected':'')+' value="'+n+'">'+n+'별 보기</option>').join('')}</select></div><div class="kBars">${bars}</div></section>
   <section class="box kWide"><h2>성과 요약과 다음 행동</h2>${notes.map((s,i)=>'<p class="kNote"><b>'+['성과','비교','제안'][i]+'</b>'+s+'</p>').join('')}<small>ROAS는 전환매출 합계 ÷ 광고비 합계 × 100이에요. 100% 미만은 주황색으로 표시하며, 순이익과는 달라요.</small></section>
   ${dimensions.includes(mode)?efficiency(mode,items):''}${efficiency('캠페인',campaigns)}${efficiency('소재',ads)}
-  ${source.selectedIndex?'<section class="box kWide"><h2>입력 기록 관리</h2>'+table(['실적 날짜','캠페인','소재',...dimensions,'주문 매출','관리'],rows.map(r=>[r.date,esc(r.c),esc(r.s),...r.tags.map(esc),won(r.v[5]),'<button data-edit="'+records.indexOf(r)+'">수정</button> <button data-remove="'+records.indexOf(r)+'">삭제</button>']))+'</section>':''}`
+  ${source.selectedIndex?'<section class="box kWide"><h2>입력 기록 관리</h2>'+table(['실적 날짜','캠페인','소재',...dimensions,'주문 매출','관리'],rows.map(r=>[r.date,esc(r.c),esc(r.s),...r.tags.map(esc),won(r.v[5]),r===draft?'<a href="#editor">입력 중 ↗</a>':'<button data-edit="'+records.indexOf(r)+'">수정</button> <button data-remove="'+records.indexOf(r)+'">삭제</button>']))+'</section>':''}`
   $('#kSwitch').onchange=e=>{mode=e.target.value;render()}
  }
  $('#kBody').onclick=e=>{
@@ -324,6 +374,7 @@ function categoryBox(key,i,filterOnly){
    values=r.v.slice(0,11)
    sample=mixed=false
    refresh()
+   updateLive()
    $('#kSave').textContent='KPI 기록 수정'
    $('#kCancel').hidden=false
    $('#kMessage').textContent='기록 수정 중'
@@ -332,7 +383,7 @@ function categoryBox(key,i,filterOnly){
   if(remove!==undefined&&confirm('선택한 기록을 삭제할까요? 복구할 수 없어요.')){
    if(editing===records[remove])blank()
    records.splice(Number(remove),1)
-   sync();filters()
+   sync();updateLive(false)
   }
  }
  source.onchange=()=>filters(true)
@@ -344,7 +395,7 @@ function categoryBox(key,i,filterOnly){
   document.body.classList.toggle('kMode',on)
   page.hidden=!on
   menu.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('chosen',Boolean(i)===on))
-  if(on)render()
+  if(on){if(draft||warning)source.selectedIndex=2;filters(true)}
   requestAnimationFrame(()=>{
    window.ScrollTrigger?.refresh()
    if(on||location.hash==='#home')window.scrollTo({top:0,behavior:'instant'})
@@ -354,7 +405,7 @@ function categoryBox(key,i,filterOnly){
  window.addEventListener('hashchange',route)
  window.addEventListener('load',route,{once:true})
  window.addEventListener('pagehide',()=>{
-  records.length=0;clearEntry();sync();source.selectedIndex=0;filters(true)
+  records.length=0;clearEntry();sync();updateLive(false)
  })
- sync();filters(true);route()
+ sync();updateLive(false);route()
 })()
