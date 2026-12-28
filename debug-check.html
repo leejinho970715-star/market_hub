@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>debug</title><pre id="out">checking</pre><script>
+const files=['app.js','insights.js','motion.js','lexicon.js','metric-hints.js','kpi.js','export.js'];
+(async()=>{let s='';for(const f of files){try{const t=await (await fetch(f+'?v=debug1')).text();new Function(t);s+=f+': OK '+t.length+'\n';}catch(e){s+=f+': ERROR '+e.message+'\n';}}document.getElementById('out').textContent=s;})();
+</script>
