@@ -6,7 +6,7 @@
  const editor=document.createElement('div')
  editor.className='kEntry'
  editor.innerHTML=`<div class="kFlex"><b>광고별 실적</b><a href="#kpi">KPI 대시보드 ↗</a></div>
- <small>공개용 별칭만 사용하세요. 날짜·캠페인·소재별로 중복되지 않는 실적을 입력하세요.</small>
+ <small>공개용 별칭만 사용하세요. 분류는 선택 사항이에요. 같은 실적을 중복 입력하지 마세요.</small>
  <label>실적 날짜<input type="date" id="kDate" required min="1900-01-01" max="9999-12-31"></label>
  <label>캠페인명<input id="kCampaign" autocomplete="off" maxlength="32" placeholder="예시 · 봄맞이 행사" list="kNames"></label><datalist id="kNames"></datalist>
  <label>소재명<input id="kCreative" autocomplete="off" maxlength="32" placeholder="예시 · 영상 A" list="kAds"></label><datalist id="kAds"></datalist>`
@@ -38,6 +38,39 @@
  const [date,campaign,creative,repeat,cost]=names
  date.value=today
  const source=$('#kSource'),filter=$('#kFilter'),sub=$('#kSub'),from=$('#kFrom'),to=$('#kTo')
+ const catalog={"유입 경로":{"검색·탐색":"자연 검색|유료 검색|브랜드 검색|쇼핑 검색|이미지 검색|지도·지역 검색|앱스토어 검색|AI 검색·추천","소셜·콘텐츠":"자연 소셜|유료 소셜|커뮤니티|블로그|카페|인플루언서|숏폼 영상|일반 영상|라이브 방송|팟캐스트","광고·외부 추천":"디스플레이 광고|동영상 광고|네이티브 광고|제휴 링크|외부 사이트 추천|언론 보도|가격 비교|리워드 광고|쇼핑몰 추천","메시지·직접 방문":"직접 유입|이메일|뉴스레터|문자 메시지|메신저|앱 푸시|웹 푸시|앱 내 배너|딥링크","오프라인·기타":"QR 코드|오프라인 매장|행사·전시|친구 추천|인쇄물|옥외 광고|기타 경로"},"캠페인 유형":{"인지·도달":"브랜드 인지도|도달 확대|노출 확대|브랜드 검색|신제품 출시|브랜드 리뉴얼|영상 조회|영상 완주","유입·참여":"신규 유입|웹사이트 방문|랜딩 조회|게시물 참여|팔로워 확보|채널 구독|콘텐츠 확산|이벤트 참여|앱 설치|앱 재참여","리드·상담":"잠재고객 확보|회원가입|상담 신청|견적 요청|무료 체험|자료 다운로드|세미나 신청|예약 유도|매장 방문|전화 연결","판매·전환":"구매 전환|신규 고객 구매|장바구니 추가|결제 유도|카탈로그 판매|정기 구독|매출 극대화|라이브 판매|사전 예약|쿠폰 발급|시즌 프로모션|한정 특가","재방문·관계":"리타기팅|장바구니 리타기팅|재구매|휴면 고객 복귀|이탈 방지|온보딩|충성 고객 관리|추천인 모집|업셀링|교차 판매|기타 유형"},"소재 종류":{"이미지·배너":"단일 이미지|피드 이미지|스토리 이미지|가로 배너|세로 배너|정사각 배너|반응형 배너|애니메이션 GIF|HTML5 배너|제품 사진|인포그래픽|일러스트|전후 비교 이미지","영상·오디오":"숏폼 영상|릴스|쇼츠|스토리 영상|피드 영상|롱폼 영상|인스트림 영상|범퍼 광고|라이브 영상|제품 시연|사용 후기 영상|튜토리얼 영상|모션 그래픽|인터뷰 영상|오디오 광고","텍스트·메시지":"검색 문구|텍스트 링크|블로그 글|기사형 콘텐츠|리뷰 글|이메일 본문|뉴스레터|문자 메시지|메신저 카드|푸시 알림","복합·참여형":"캐러셀|카드뉴스|컬렉션|상품 카탈로그|쇼핑 피드|리드 양식|퀴즈·설문|체험형 광고|플레이어블 광고|AR 필터|사용자 제작 콘텐츠|인플루언서 콘텐츠|기타 소재"},"광고 매체":{"국내 검색·콘텐츠":"네이버 검색광고|네이버 성과형 디스플레이|네이버 쇼핑|네이버 블로그|네이버 카페|네이버 밴드|다음 검색|카카오모먼트|카카오톡|카카오 채널|카카오스토리|브런치스토리|티스토리|당근|토스|블라인드|에브리타임","글로벌 검색·소셜":"Google 검색|Google 디스플레이|Google 쇼핑|Google 앱 광고|YouTube|Instagram|Facebook|Meta Audience Network|Threads|TikTok|X (Twitter)|LinkedIn|Pinterest|Reddit|Snapchat|Microsoft Bing|LINE|WeChat|Weibo|Baidu|Yahoo! JAPAN","쇼핑·배달":"쿠팡|11번가|G마켓|옥션|SSG.COM|카카오쇼핑|오늘의집|무신사|지그재그|에이블리|올리브영|배달의민족|요기요|Amazon|Shopee|Lazada|Rakuten","영상·음악·앱":"넷플릭스|티빙|웨이브|Spotify|팟캐스트|Apple Ads|Google Play|AdMob|AppLovin|Unity Ads|크리테오|모비온|애드핏","자체·제휴·오프라인":"자사 웹사이트|자사 앱|자사 쇼핑몰|이메일|SMS·LMS|앱 푸시|제휴 사이트|언론사|커뮤니티|인플루언서 채널|TV|라디오|신문·잡지|지하철|버스|옥외 전광판|매장|전시·행사|광고 매체 없음|기타 매체"}}
+ const dimensions=Object.keys(catalog)
+ const selectors=dimensions.map((key,i)=>{
+  const label=document.createElement('label')
+  label.textContent=key
+  const input=document.createElement('select')
+  input.id='kDim'+i
+  input.autocomplete='off'
+  input.add(new Option('미분류','미분류'))
+  for(const [group,items] of Object.entries(catalog[key])){
+   const options=document.createElement('optgroup')
+   options.label=group
+   for(const item of items.split('|'))options.append(new Option(item,item))
+   input.append(options)
+  }
+  label.append(input)
+  editor.append(label)
+  const tool=document.createElement('label')
+  tool.textContent=key
+  const facet=document.createElement('select')
+  facet.id='kFacet'+i
+  facet.onchange=()=>filters()
+  tool.append(facet)
+  $('#kAll').before(tool)
+  return {input,facet,key}
+ })
+ const examples=[
+ ['유료 소셜','신규 유입','릴스','Instagram'],
+ ['유료 소셜','신규 유입','피드 이미지','Facebook'],
+ ['디스플레이 광고','장바구니 리타기팅','반응형 배너','Google 디스플레이'],
+ ['유료 검색','브랜드 검색','검색 문구','네이버 검색광고'],
+ ['유료 검색','브랜드 검색','검색 문구','Google 검색']
+ ]
  const records=[],demo=[]
  let editing=null
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -48,7 +81,7 @@
   const spend=[105000,85000,55000,63000,46000][i]+w*4000
   const rev=[90000,120000,210000,145000,88000][i]+w*[4000,21000,22000,14000,7000][i]
   const sales=rev+50000,click=500+i*70+w*30
-  demo.push({date:'2026-11-'+['02','09','16','23'][w],c,s,v:[18000+i*2000,click,Math.round(click*(.7+.04*i)),5+i+w,8+i+w,sales,rev,spend,null,null,null,Math.round(sales*(.22+w*.105)),Math.round(sales*.44)]})
+  demo.push({tags:examples[i],date:'2026-11-'+['02','09','16','23'][w],c,s,v:[18000+i*2000,click,Math.round(click*(.7+.04*i)),5+i+w,8+i+w,sales,rev,spend,null,null,null,Math.round(sales*(.22+w*.105)),Math.round(sales*.44)]})
  })
  const dataset=()=>source.selectedIndex?records:demo
  const option=(el,list,placeholder)=>{
@@ -59,6 +92,10 @@
  }
  function filters(reset=false){
   if(reset)filter.value=sub.value=from.value=to.value=''
+  selectors.forEach(({facet,key},i)=>{
+   if(reset)facet.value=''
+   option(facet,dataset().map(r=>r.tags[i]).sort((a,b)=>a.localeCompare(b,'ko')),'전체 '+key)
+  })
   option(filter,dataset().map(r=>r.c),'전체 캠페인')
   option(sub,dataset().filter(r=>!filter.value||filter.value===r.c).map(r=>r.s),'전체 소재')
   render()
@@ -71,6 +108,7 @@
  function clearEntry(){
   editing=null
   names.forEach(el=>el.value='')
+  selectors.forEach(({input})=>input.selectedIndex=0)
   date.value=today
   $('#kMessage').textContent=''
   $('#kSave').textContent='KPI에 실적 추가'
@@ -96,8 +134,8 @@
   if(opt.some(x=>!/^\d{0,13}$/.test(x)))return '재구매 매출과 원가는 0 이상의 정수로 입력하세요.'
   const v=values.concat(opt.map(x=>x===''?null:Number(x)))
   if(v[11]!==null&&(v[5]===null||v[11]>v[5]))return '총매출을 입력하고 재구매 매출이 총매출 이하인지 확인하세요.'
-  const row={date:date.value,c,s,v}
-  if(records.some(r=>r!==editing&&r.date===row.date&&c===r.c&&s===r.s))return '같은 날짜·캠페인·소재의 기록이 있어요. KPI 대시보드에서 수정하세요.'
+  const row={date:date.value,c,s,v,tags:selectors.map(({input})=>input.value)}
+  if(records.some(r=>r!==editing&&r.date===row.date&&c===r.c&&s===r.s&&r.tags.every((x,i)=>x===row.tags[i])))return '같은 날짜·캠페인·소재·분류의 기록이 있어요. KPI 대시보드에서 수정하세요.'
   if((sample||mixed)&&!confirm('예시 수치가 포함되어 있어요. 이대로 입력 기록에 추가할까요?'))return '추가를 취소했어요.'
   if(editing)records[records.indexOf(editing)]=row
   else records.push(row)
@@ -152,16 +190,16 @@
  const efficiency=(title,items)=>'<section class="box kWide"><h2>'+title+'별 효율</h2>'+table([title,'광고비','전환매출','CTR','LPV율','CVR','ROAS'],items.map(r=>[esc(r.name),won(r.spend),won(r.rev),r.ctr,r.lpv,r.cvr,'<b class="'+(r.roas!==null&&r.roas<100?'kLow':'')+'">'+display(r.roas)+'</b>']))+'</section>'
  let mode='캠페인'
  function render(){
-  const rows=dataset().filter(r=>(!from.value||r.date>=from.value)&&(!to.value||r.date<=to.value)&&(!filter.value||filter.value===r.c)&&(!sub.value||sub.value===r.s)).sort((a,b)=>a.date.localeCompare(b.date))
+  const rows=dataset().filter(r=>selectors.every(({facet},i)=>!facet.value||r.tags[i]===facet.value)&&(!from.value||r.date>=from.value)&&(!to.value||r.date<=to.value)&&(!filter.value||filter.value===r.c)&&(!sub.value||sub.value===r.s)).sort((a,b)=>a.date.localeCompare(b.date))
   const out=$('#kBody')
   $('#kPeriod').textContent=(source.selectedIndex?'입력 기록':'예시 데이터')+' · '+rows.length+'건'+(rows.length?'  /  '+rows[0].date+' ~ '+rows.at(-1).date:'')
   if(!rows.length){
-   out.innerHTML='<section class="box kWide">'+(from.value&&to.value&&from.value>to.value?'시작일을 종료일보다 앞서게 설정하세요.':'해당 조건의 실적이 없어요. 필터를 바꾸거나 데이터 입력에서 실적을 추가하세요.')+' <a href="#editor">실적 입력 ↗</a></section>'
+   out.innerHTML='<section class="box kWide">'+(from.value&&to.value&&from.value>to.value?'시작일을 종료일보다 앞서게 설정하세요.':'해당 조건의 실적이 없어요. 필터를 바꾸거나 전체 보기를 누르거나 실적을 추가하세요.')+' <a href="#editor">실적 입력 ↗</a></section>'
    return
   }
   const a=summary(rows),campaigns=sorted(group(rows,r=>r.c)),ads=sorted(group(rows,r=>r.c+' / '+r.s)),weeks=group(rows,monday)
   const stats=[['총 주문 매출',won(a.sales),a.orders===null?'주문 수 미입력':format(a.orders)+'건 주문'],['총 주문 마진',won(a.margin),'광고비 차감 전'],['총 광고 지출액',won(a.spend),campaigns.length+'개 캠페인'],['전체 광고 ROAS',display(a.roas),'전환매출 '+won(a.rev)]]
-  const items=mode==='캠페인'?campaigns:ads
+  const items=mode==='캠페인'?campaigns:mode==='소재'?ads:sorted(group(rows,r=>r.tags[dimensions.indexOf(mode)]))
   const peak=Math.max(100,...items.map(x=>x.roas))
   const bars=items.map(x=>`<div class="kBar"><div class="kFlex"><span>${esc(x.name)}</span><b>${display(x.roas)}</b></div><div><i style="width:${100*x.roas/peak}%;background:${x.roas<100?'#eb805c':'#6951db'}"></i></div><small>광고비 ${won(x.spend)} · 전환매출 ${won(x.rev)}</small></div>`).join('')
   const valid=items.filter(x=>x.roas!==null)
@@ -169,11 +207,11 @@
   const notes=[top?esc(top.name)+'의 ROAS가 '+display(top.roas)+'로 가장 높아요.':'광고비와 전환매출이 모두 있어야 효율을 비교할 수 있어요.',valid.length>1?'최고와 최저의 차이는 '+format(top.roas-low.roas)+'%p예요. 최저 항목은 '+esc(low.name)+'입니다.':'같은 기간의 다른 실적을 추가하면 효율 차이를 비교할 수 있어요.',low&&low.roas<100?esc(low.name)+'의 전환매출이 광고비보다 낮아요. 구매 전환율과 광고 소재를 먼저 점검하세요.':'예산을 늘리기 전에 원가와 구매 건수도 함께 확인하세요.']
   out.innerHTML=`<div class="kStats">${stats.map(([name,value,detail])=>'<div><span>'+name+'</span><b>'+value+'</b><small>'+detail+'</small></div>').join('')}</div>
   <section class="box"><h2>주별 주문 매출</h2><small>월요일 시작 · 기록이 있는 주만 표시</small>${trend(weeks)}</section>
-  <section class="box"><div class="kFlex"><h2>${mode}별 ROAS</h2><button id="kSwitch">${mode==='캠페인'?'소재':'캠페인'}별 보기</button></div><div class="kBars">${bars}</div></section>
+  <section class="box"><div class="kFlex"><h2>${mode}별 ROAS</h2><select id="kSwitch" aria-label="ROAS 비교 기준">${['캠페인','소재',...dimensions].map(n=>'<option '+(n===mode?'selected':'')+' value="'+n+'">'+n+'별 보기</option>').join('')}</select></div><div class="kBars">${bars}</div></section>
   <section class="box kWide"><h2>성과 요약과 다음 행동</h2>${notes.map((s,i)=>'<p class="kNote"><b>'+['성과','비교','제안'][i]+'</b>'+s+'</p>').join('')}<small>ROAS는 전환매출 합계 ÷ 광고비 합계 × 100이에요. 100% 미만은 주황색으로 표시하며, 순이익과는 달라요.</small></section>
-  ${efficiency('캠페인',campaigns)}${efficiency('소재',ads)}
-  ${source.selectedIndex?'<section class="box kWide"><h2>입력 기록 관리</h2>'+table(['실적 날짜','캠페인','소재','주문 매출','관리'],rows.map(r=>[r.date,esc(r.c),esc(r.s),won(r.v[5]),'<button data-edit="'+records.indexOf(r)+'">수정</button> <button data-remove="'+records.indexOf(r)+'">삭제</button>']))+'</section>':''}`
-  $('#kSwitch').onclick=()=>{mode=mode==='캠페인'?'소재':'캠페인';render()}
+  ${dimensions.includes(mode)?efficiency(mode,items):''}${efficiency('캠페인',campaigns)}${efficiency('소재',ads)}
+  ${source.selectedIndex?'<section class="box kWide"><h2>입력 기록 관리</h2>'+table(['실적 날짜','캠페인','소재',...dimensions,'주문 매출','관리'],rows.map(r=>[r.date,esc(r.c),esc(r.s),...r.tags.map(esc),won(r.v[5]),'<button data-edit="'+records.indexOf(r)+'">수정</button> <button data-remove="'+records.indexOf(r)+'">삭제</button>']))+'</section>':''}`
+  $('#kSwitch').onchange=e=>{mode=e.target.value;render()}
  }
  $('#kBody').onclick=e=>{
   const {edit,remove}=e.target.dataset
@@ -181,6 +219,7 @@
    const r=records[edit]
    if(!confirm('입력란을 이 기록으로 바꿀까요? 추가하지 않은 값은 사라져요.'))return
    editing=r
+   selectors.forEach(({input},i)=>input.value=r.tags[i])
    names.forEach((el,i)=>el.value=[r.date,r.c,r.s,r.v[11],r.v[12]][i]??'')
    values=r.v.slice(0,11)
    sample=mixed=false

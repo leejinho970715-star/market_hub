@@ -1,0 +1,25 @@
+/* Shared action surfaces */
+:where(body#home) button:where(:not([id], [class])){background-color:#f1edff}
+body#home nav>a[data-icon]:not([aria-current]):not(:hover),body#home nav button:not(:hover){background-color:#ffffff26}
+body#home nav button:hover{background-color:white}
+body#home .field button{padding:0 8px;border-radius:10px;color:#5636a8;gap:4px;justify-content:center;background:#f1edff}
+body#home .field button:hover,body#home .quick button:hover{background:#ded5ff}
+body#home #close{background:#ede9fc}
+body#home .quick button{background:#f1edff}
+body#home #adLab button.hintWord,body#home #report button.hintWord,body#home #details button.hintWord{background:#ebe6ff;color:#5433ac;border-radius:6px;padding:2px 5px;text-decoration:none}
+body#home #adLab button.hintWord:hover,body#home #report button.hintWord:hover,body#home #details button.hintWord:hover{background:#ddd3ff}
+#home #purchaseFlow .flowTabs button:not([aria-pressed=true]){background:#e8e4f5}
+#home .kMenu a:not(.chosen){background:#f6f4ff}
+#home #showAdFlow,#home .kEntry a,#home #report .source,#home #kBody summary,#home #kBody .kWide>a{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:10px;background:#ede8ff;color:#5634b4;font-weight:650;text-decoration:none}
+#home #kBody summary{margin:8px 0}
+#home #kBody summary:after{content:"＋";margin-left:10px}
+#home #kBody details[open] summary:after{content:"−"}
+.kEntry select,#kSwitch{width:100%;min-width:0;min-height:42px;padding:9px;background:#fff;border:1px solid #d9d7ec;border-radius:10px;color:#2d244e;font-size:15px}
+#kSwitch{width:auto;color:#5732b9;background:#f1edff;font-weight:650}
+@media(min-width:1121px){.kTools{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:420px){body#home .field{gap:6px}body#home .field button{padding:0 5px;font-size:13px}body#home .field label{flex:1;min-width:0}}
+body:not(#home) header nav{gap:9px}
+body:not(#home) header nav a,body:not(#home) summary{background:#f1edff;color:#593ab7;border-radius:12px;padding:12px 14px}
+body:not(#home) header nav a:hover,body:not(#home) summary:hover{background:#e4dcff}
+body:not(#home) .choices button{background:#f1edff}
+body:not(#home) .choices button:hover{background:#e3dbff}
