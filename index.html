@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>market_hub | 마케팅 데이터 분석과 실험을 돕는 AI 에이전트</title>
-<meta name="description" content="market_hub에서 광고와 매출 데이터를 분석하세요. CTR, LPV율, CVR, AOV, ROAS 자동 계산부터 챗봇을 통한 성과 해석과 A/B 테스트 가설 제안까지 무료로 체험하세요.">
+<title>market_hub | 마케팅 KPI 관리와 캠페인 성과 분석 대시보드</title>
+<meta name="description" content="마케팅 KPI를 실시간으로 계산하고 기간·캠페인·소재별 광고 성과를 비교하세요. CTR, LPV율, CVR, AOV, ROAS를 확인하고 대시보드 결과를 CSV, PDF, PNG로 저장할 수 있어요.">
 <link rel="canonical" href="https://markethub-beta-three.vercel.app/">
 <meta name="theme-color" content="#7641f5">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://markethub-beta-three.vercel.app/">
 <meta property="og:title" content="market_hub | 마케팅 성과 대시보드">
-<meta property="og:description" content="광고 클릭부터 구매까지, 내 데이터로 살펴보는 마케팅 지표와 계산법">
+<meta property="og:description" content="실시간 KPI 관리부터 캠페인별 ROAS 비교, PDF·이미지 저장까지 한곳에서 해보세요.">
 <meta property="og:image" content="https://markethub-beta-three.vercel.app/assets/og.png?v=hub">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,15 +23,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/hub.svg">
 <link rel="apple-touch-icon" href="assets/icon.png?v=hub">
-<link rel="stylesheet" href="landing.css?v=responsive26">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"market_hub","url":"https://markethub-beta-three.vercel.app/","inLanguage":"ko","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"마케팅 광고 성과 지표 계산기와 구매 전환 흐름 분석 대시보드"}</script>
+<link rel="stylesheet" href="landing.css?v=features1">
+<script defer src="features.js?v=features1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"market_hub","url":"https://markethub-beta-three.vercel.app/","inLanguage":"ko","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"마케팅 KPI 관리, 캠페인·소재별 성과 비교와 CSV·PDF·PNG 저장을 지원하는 대시보드"}</script>
 <link rel="stylesheet" href="lexicon.css">
 <script defer src="lexicon.js"></script>
 <link rel="stylesheet" href="actions.css">
 </head>
 <body>
 <header><a class="logo" href="./"><img src="assets/hub.svg" alt="">market_hub</a>
-<nav><a href="#team">에이전트 소개</a><a href="#demo">분석 체험</a><a href="#faq">자주 묻는 질문</a></nav>
+<nav><a href="#features">주요 기능</a><a href="#team">에이전트 소개</a><a href="#demo">분석 체험</a><a href="#faq">자주 묻는 질문</a></nav>
 <a class="cta" href="dashboard.html">대시보드 열기 <span>↗</span></a></header>
 <main>
 <section class="hero">
@@ -41,12 +42,41 @@
 <i></i><i></i><i></i><i></i><i></i>
 </div>
 <div class="copy">
-<div class="eyebrow"><span>✦</span> AI 마케팅 에이전트</div>
+<div class="eyebrow"><span>✦</span> 마케팅 성과 대시보드</div>
 <h1>데이터를 읽고,<br>다음 실험을 제안해요</h1>
-<p>광고 클릭부터 매출까지, 공개된 집계 수치나 가상 숫자만 사용하세요.<br>마케팅 성과 해석과 개선 아이디어는 허브 팀이 도와드려요.</p>
+<p>캠페인별 KPI를 비교하고 다음 실험을 정해 보세요.<br>분석 결과는 PDF와 이미지로 저장할 수 있어요.</p>
 <a class="cta" href="dashboard.html">무료로 시작하기 <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 </div>
 <div class="pals" aria-hidden="true"><div class="pal p0"><img alt="" src="assets/pal2.png" fetchpriority="high"></div><div class="pal p1"><img alt="" src="assets/pal3.png" fetchpriority="high"></div><div class="pal p2"><img alt="" src="assets/pal0.png" fetchpriority="high"></div><div class="pal p3"><img alt="" src="assets/pal1.png" fetchpriority="high"></div><div class="pal p4"><img alt="" src="assets/pal4.png" fetchpriority="high"></div></div>
+</section>
+<section id="features" class="block" aria-labelledby="feature-title">
+<div class="feature-copy">
+  <small>KEY FEATURES</small>
+  <h2 id="feature-title">어떤 광고가 매출로<br>이어졌을까요?</h2>
+  <h3>실시간 KPI 관리</h3>
+  <p>광고비와 전환매출을 입력하면 광고 수익률(ROAS)이 바로 바뀌어요. 날짜별 실적을 추가하면 선택한 기간의 매출과 광고비를 합산해 볼 수 있어요.</p>
+  <h3>캠페인과 소재별 성과 비교</h3>
+  <p>같은 캠페인에서도 릴스와 피드 이미지의 성과는 달라요. 예시 차트에서 ‘소재별’을 눌러 어떤 광고가 더 효율적이었는지 확인해 보세요.</p>
+  <a class="cta" href="dashboard.html#kpi">KPI 대시보드 열기 <span>↗</span></a>
+</div>
+<div class="preview-wrap">
+ <div class="kpi-preview">
+  <div class="preview-title"><img src="assets/chart.png" width="48" height="48" alt="">광고 성과 <span>11월 예시 데이터</span></div>
+  <div class="preview-totals">
+   <div>광고비<b>1,536,000원</b></div><div>전환매출<b>3,020,000원</b></div><div>전체 ROAS<b>196.61%</b></div>
+  </div>
+  <div class="compare"><strong>ROAS 비교</strong>
+   <div role="group" aria-label="예시 차트 비교 기준"><button type="button" aria-pressed="true">캠페인별</button><button type="button" aria-pressed="false">소재별</button></div>
+  </div>
+  <div id="comparison" aria-live="polite" aria-atomic="true"></div>
+ </div>
+</div>
+<div class="file-feature">
+ <div><h3>결과를 PDF·이미지·CSV로 저장</h3>
+ <p>기본 대시보드를 PDF로 저장해 회의 자료에 넣거나 PNG 이미지로 내려받아 팀에 공유하세요. 입력값과 계산 결과를 표로 다시 분석할 때는 CSV가 편리해요.</p>
+ <a href="dashboard.html#home">대시보드에서 저장해 보기 ↗</a></div>
+ <div class="file-types" aria-hidden="true"><span>CSV</span><span>PDF</span><span>PNG</span></div>
+</div>
 </section>
 <section id="team" class="block">
 <small>MEET THE TEAM</small><h2>혼자서도, 한 팀처럼</h2>
@@ -72,14 +102,16 @@
 <section class="block" id="faq"><small>FAQ</small><h2>자주 묻는 질문</h2>
 <details><summary>마케팅 용어를 몰라도 쓸 수 있나요?</summary><p>아는 숫자만 입력하면 계산 가능한 지표가 나타나요. 항목 옆의 안내 아이콘은 입력값을, 지표 카드는 공식과 실제 계산 과정을 보여줘요.</p></details>
 <details><summary>허브 팀은 어떻게 분석하나요?</summary><p>이 기기에서 지표를 계산하고 정해진 규칙에 따라 실험을 제안해요. 질문은 목록에서 선택하며 외부 AI에 연결하지 않아요.</p></details>
-<details><summary>입력한 데이터는 어디에 저장되나요?</summary><p>개인정보와 사내 기밀은 입력하지 마세요. 공개된 집계값이나 가상 수치만 사용하세요. 입력값은 서버로 보내거나 자동 저장하지 않아요. CSV 저장 시 기기에 파일이 남아요. 이전 버전의 저장값은 대시보드 데이터 입력 하단에서 삭제할 수 있어요. 사이트 접속 시 호스팅 업체가 IP 주소 등의 접속 정보를 처리할 수 있어요.</p></details>
+<details><summary>여러 캠페인의 실적을 어떻게 비교하나요?</summary><p>데이터 입력에서 날짜와 캠페인명, 소재명을 구분해 ‘KPI에 실적 추가’를 누르세요. KPI 화면에서 등록 기록을 선택하고 기간을 지정하면 캠페인별 광고비와 전환매출, 클릭률, 구매 전환율을 비교할 수 있어요. 전체 ROAS는 전환매출 합계를 광고비 합계로 나눈 뒤 100을 곱해요.</p></details>
+<details><summary>분석 결과를 파일로 받을 수 있나요?</summary><p>기본 대시보드 상단에서 CSV 저장, PDF 저장, 이미지 저장 중 하나를 선택하세요. PDF와 PNG는 현재 기본 대시보드 화면을 담고, CSV는 입력값과 계산 결과를 담아요. 내려받은 파일로 KPI 등록 기록을 복원하는 기능은 없어요.</p></details>
+<details><summary>입력한 데이터는 어디에 저장되나요?</summary><p>개인정보와 사내 기밀은 입력하지 마세요. 공개된 집계값이나 가상 수치만 사용하세요. 입력값과 실적은 서버로 보내거나 자동 저장하지 않으며 새로고침하면 사라져요. 내려받은 파일은 기기에 남아요. 이전 버전의 저장값은 대시보드 데이터 입력 하단에서 삭제할 수 있어요. 사이트 접속 시 호스팅 업체가 IP 주소 등의 접속 정보를 처리할 수 있어요.</p></details>
 <details><summary>회원가입이나 결제가 필요한가요?</summary><p>가입이나 결제 없이 무료로 이용할 수 있어요.</p></details>
 </section>
 <section class="end"><h2><span>첫 번째 인사이트를</span> 만나보세요</h2><a class="cta" href="dashboard.html">대시보드 열기 <span>↗</span></a></section>
 </main>
 <footer>
   <div class="credits" lang="en">
-    <p lang="ko">market_hub는 광고와 매출 데이터를 바탕으로 핵심 지표를 계산하고 다음 마케팅 실험을 제안합니다.</p>
+    <p lang="ko">market_hub는 마케팅 KPI를 계산하고 캠페인별 성과를 비교해 다음 실험을 제안합니다.</p>
     <strong>Designed &amp; Developed By EungyuLee</strong>
     <span>Copyright © 2026 EungyuLee. All rights reserved.</span>
   </div>
