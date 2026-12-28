@@ -81,3 +81,10 @@ header #exportImage:focus-visible { outline: 3px solid #7040ed; outline-offset: 
   #extras .metric strong { max-width: 100%; margin-top: 12px; }
   #extras .metric img { width: 30%; }
 }
+
+body #extras .metric b { font-size: 20px; font-weight: 760; color: inherit; }
+body #extras .metric span { font-size: 15px; color: inherit; }
+body #extras .metric strong { color: inherit; }
+
+
+
