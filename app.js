@@ -152,7 +152,23 @@ function createRevenueLab(){
  #revenueLab .comparison .track:last-child{margin-bottom:0}
  #revenueLab .comparison .track:last-child div{background:linear-gradient(90deg,#9974ff,#6635e5)}
  #revenueLab .forecast,#revenueLab output{color:#6033cc;font-weight:700}
- #revenueLab .change{font-size:13px;color:#5930c3}
+ #revenueLab .forecast .pair{color:#302945;font-weight:600}
+ #revenueLab .forecast b{font-size:19px;color:#5930c3}
+ #revenueLab .change{display:table;margin:8px 0 10px;padding:4px 10px;border-radius:12px;font-size:13px;line-height:1.4;font-weight:540;color:#53566e;background:#e9eaf2}
+ #revenueLab .change:empty{display:none}
+ #revenueLab .change[data-direction=up]{color:#096450;background:#d5f5e9}
+ #revenueLab .change[data-direction=down]{color:#a03629;background:#ffe6de}
+ #extras .metric:nth-child(1){--ink:#2464ba;--wash:#edf5ff}
+ #extras .metric:nth-child(2){--ink:#a23579;--wash:#fff0f7}
+ #extras .metric:nth-child(3){--ink:#0c7285;--wash:#e6f8fb}
+ #extras .metric:nth-child(4){--ink:#6841c3;--wash:#f3efff}
+ #extras .metric:nth-child(5){--ink:#a34a13;--wash:#fff3e6}
+ #extras .metric:nth-child(6){--ink:#087057;--wash:#e6f8ef}
+ #extras .metric{background:var(--wash);border-color:color-mix(in srgb,var(--ink) 14%,white)}
+ #extras .metric b{font-size:17px;font-weight:650;color:#2c2941}
+ #extras .metric span{color:#59596f;font-weight:450}
+ #extras .metric strong{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+ #extras .metric:hover{border-color:var(--ink)}
  #revenueLab label{display:block;margin-top:13px}
  #revenueLab input{display:block;width:100%;height:28px;accent-color:var(--v);margin:2px 0;cursor:pointer}
  #revenueLab button:disabled{opacity:.5;cursor:default}
@@ -196,6 +212,7 @@ function createRevenueLab(){
   }
   const diff=projected-sales
   estimate.textContent=ready?money(projected):'—'
+  lab.querySelector('.change').dataset.direction=diff>0?'up':diff<0?'down':'flat'
   lab.querySelector('.change').textContent=ready?(diff===0?'기준과 동일':`기준 대비 ${diff>0?'+':''}${money(diff)} (${diff>0?'+':''}${format(diff/sales*100)}%)`):''
   const max=Math.max(1,sales,projected)
   before.style.width=sales/max*100+'%'
