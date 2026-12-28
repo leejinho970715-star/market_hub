@@ -135,4 +135,16 @@ dialog.compact .connect small,dialog.compact .quick{display:none}
 dialog.compact .connect{padding:3px 8px;margin:0}
 dialog.compact .heading{margin-bottom:2px}
 
-header .guide,#export{width:104px;min-height:48px;padding:13px 10px;text-align:center}
+button:not(.metric){white-space:nowrap}
+header .guide,#export{flex:none;width:max-content;min-width:112px;height:48px;padding:0 14px;border-radius:12px;font-weight:650}
+#reset{background:#ffebeb;color:#ad2937;border-radius:12px;padding:0 14px;min-height:44px;font-weight:650}
+#reset:hover{background:#ffdada;color:#941e2c}
+@media(max-width:540px){
+ header{gap:8px}
+ header .guide,#export{min-width:80px;height:44px;padding:0 10px}
+ header .guide svg,#export svg{display:none}
+}
+@media(max-width:360px){
+ header{gap:5px}
+ header .guide,#export{min-width:70px;padding:0 6px;font-size:13px}
+}
