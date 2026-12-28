@@ -1,1 +1,2 @@
-const out=document.getElementById('out');fetch('app.js?v=debug2').then(r=>r.text()).then(t=>{const lines=t.split('\n');let found='none';for(let n=1;n<=lines.length;n++){try{new Function(lines.slice(0,n).join('\n'));}catch(e){if(e.message.includes('Invalid')){found=n+': '+lines[n-1]+' || '+e.message;break;}}}out.textContent='lines='+lines.length+' firstInvalid='+found;}).catch(e=>out.textContent='fetch error '+e.message);
+const out=document.getElementById('out');fetch('app.js?v=debug3').then(r=>r.text()).then(t=>{const lines=t.split('\n');out.textContent=lines[128]+'\n---codes---\n'+[...lines[128]].map(c=>c.codePointAt(0)).join(',');});
+
