@@ -97,3 +97,26 @@ body #extras .metric img { width: min(34%, 84px); }
 @media (max-width: 640px) { body #extras .metric img { width: 28%; } }
 
 
+
+/* 모바일·태블릿: 아이콘 영역만큼 텍스트 너비를 제한해 겹침 방지 */
+@media (max-width: 1024px) {
+  body .metric { min-height: 132px; padding: 18px; }
+  body .metric b, body .metric span { display: block; max-width: calc(100% - 62px); word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
+  body .metric img { width: 50px; top: 14px; right: 12px; }
+  body #extras .metric img { width: 54px; }
+  body .metric strong { margin-top: 14px; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  body .metric b, body #extras .metric b { font-size: 18px; }
+  body .metric span, body #extras .metric span { font-size: 14px; }
+  body .metric strong { font-size: 26px; }
+}
+@media (max-width: 640px) {
+  body .metric { min-height: 126px; padding: 16px; }
+  body .metric b, body #extras .metric b { font-size: 17px; }
+  body .metric span, body #extras .metric span { font-size: 14px; }
+  body .metric b, body .metric span { max-width: calc(100% - 54px); }
+  body .metric img { width: 42px; top: 12px; right: 10px; }
+  body #extras .metric img { width: 46px; }
+  body .metric strong { font-size: 22px; margin-top: 12px; }
+}
