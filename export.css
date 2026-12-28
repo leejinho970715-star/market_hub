@@ -5,6 +5,7 @@ header #export,
 header #exportPdf,
 header #exportImage {
   width: 104px;
+  min-width: 0;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -24,8 +25,8 @@ header #exportPdf { background: #ffe9f1; color: #a4133c; }
 header #exportPdf:hover:not(:disabled) { background: #ffd6e4; }
 header #exportImage { background: #d0f2ff; color: #075e7a; }
 header #exportImage:hover:not(:disabled) { background: #cff5e9; color: #05614a; }
-header #exportPdf svg,
-header #exportImage svg { flex: none; }
+header :is(#export, #exportPdf, #exportImage) { gap: 4px; padding-inline: 4px; }
+header button img { flex: none; object-fit: contain; }
 header #exportPdf:disabled,
 header #exportImage:disabled { opacity: .65; cursor: wait; }
 header #exportPdf:focus-visible,
@@ -59,8 +60,6 @@ header #exportImage:focus-visible { outline: 3px solid #7040ed; outline-offset: 
   header #export,
   header #exportPdf,
   header #exportImage { min-height: 48px; padding: 0 6px; font-size: 14px; }
-  header #exportPdf svg,
-  header #exportImage svg { width: 17px; height: 17px; }
 }
 /* 추가 지표를 핵심 지표와 같은 공간·같은 카드 디자인으로 */
 .extrasHeading { display: flex; align-items: center; gap: 12px; margin: 24px 0 12px; }
