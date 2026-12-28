@@ -18,9 +18,6 @@ body#home #adLab button.hintWord:hover,body#home #report button.hintWord:hover,b
 #kSwitch{width:auto;color:#5732b9;background:#f1edff;font-weight:650}
 @media(min-width:1121px){.kTools{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:420px){body#home .field{gap:6px}body#home .field button{padding:0 5px;font-size:13px}body#home .field label{flex:1;min-width:0}}
-body:not(#home) header nav{gap:9px}
-body:not(#home) header nav a{background:#f1edff;color:#593ab7;border-radius:12px;padding:12px 14px}
-body:not(#home) header nav a:hover{background:#e4dcff}
 body:not(#home) .choices button{background:#f1edff}
 body:not(#home) .choices button:hover{background:#e3dbff}
 
