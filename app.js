@@ -49,15 +49,21 @@ const formula = (m,actual=false)=>{
 const ratio=(a,b,k=100)=>a===null || !b ? null : a/b*k
 const result=m=>ratio(values[m[2]],values[m[3]],scale(m))
 const display=(n,unit='%')=>n===null?'—':(n>0&&n<.005?'< 0.01':format(n))+unit
-const key='market_hub.data.v1'
-let saved, values, sample=true, mixed=false
-try {saved=JSON.parse(localStorage.getItem(key))} catch {}
-function valid(a){return Array.isArray(a)&&a.length===fields.length&&a.every(n=>n===null||(Number.isSafeInteger(n)&&n>=0&&n<1e13))}
-if(valid(saved?.values)){
- values=saved.values
- sample=!!saved.sample
- mixed=!!saved.mixed
-}else values=fields.map(f=>f[2])
+let values=fields.map(f=>f[2]),sample=true,mixed=false
+// Never load previous figures. Offer removal of this site's legacy entry only.
+const legacyButton=$('#removeLegacy')
+try{
+ sessionStorage.removeItem('market_hub.oauth.v1')
+ if(Object.keys(localStorage).includes('market_hub.data.v1'))legacyButton.hidden=false
+}catch{}
+legacyButton.onclick=()=>{
+ if(!confirm('이 브라우저에 이전 버전이 저장한 마케팅 수치를 삭제할까요? 삭제하면 복구할 수 없어요.'))return
+ try{
+  localStorage.removeItem('market_hub.data.v1')
+  legacyButton.hidden=true
+  $('#legacyStatus').textContent='이전 저장값을 삭제했어요.'
+ }catch{$('#legacyStatus').textContent='브라우저의 사이트 데이터 설정에서 삭제해 주세요.'}
+}
 const modal=$('dialog')
 function openDialog(title,html){
  $('#title').textContent=title
@@ -76,9 +82,9 @@ function explain(i){
 }
 function guide(){openDialog('지표 사전',metrics.map((_,i)=>explain(i)).join(''))}
 document.querySelectorAll('.guide,#formula').forEach(b=>b.onclick=guide)
-$('#how').onclick=$('#help').onclick=()=>openDialog('사용 방법','<p>처음에는 예시 숫자로 계산한 결과가 보여요. ‘내 데이터 입력’을 누르면 빈 양식으로 시작할 수 있어요.</p><p>하나의 기간과 캠페인을 정하고 아는 값만 입력하세요. 빈칸과 분모가 0인 계산은 —로 표시해요. 수치와 금액은 정수로 입력하고 결과는 소수 둘째 자리까지 표시해요.</p><p>지표 카드를 누르면 계산식을 확인할 수 있어요. CSV 저장으로 입력값과 결과를 함께 내려받으세요.</p><h3>입력 항목 안내</h3>'+fields.map(f=>'<p><b>'+f[0]+'</b><br>'+f[3]+'</p>').join(''))
+$('#how').onclick=$('#help').onclick=()=>openDialog('사용 방법','<p>처음에는 예시 숫자로 계산한 결과가 보여요. ‘예시 직접 입력’을 누르면 빈 양식으로 시작할 수 있어요.</p><p>개인정보나 사내 기밀은 입력하지 마세요. 공개된 집계 수치나 가상 수치만 사용하세요. 새로고침하면 입력값은 사라져요. 빈칸과 분모가 0인 계산은 —로 표시해요. 수치와 금액은 정수로 입력하고 결과는 소수 둘째 자리까지 표시해요.</p><p>지표 카드를 누르면 계산식을 확인할 수 있어요. CSV 저장으로 입력값과 결과를 함께 내려받으세요.</p><h3>입력 항목 안내</h3>'+fields.map(f=>'<p><b>'+f[0]+'</b><br>'+f[3]+'</p>').join(''))
 function clearData(){
- if(!sample&&values.some(v=>v!==null)&&!confirm('저장된 입력값을 모두 지울까요?'))return
+ if(!sample&&values.some(v=>v!==null)&&!confirm('현재 입력값을 모두 지울까요?'))return
  sample=mixed=false
  values=fields.map(()=>null)
  refresh()
@@ -94,7 +100,7 @@ $('#mode').onclick=()=>{
 }
 fields.forEach(([label,unit,,desc],i)=>{
  if([0,4,8].includes(i))$('form').insertAdjacentHTML('beforeend','<h3>'+({0:'광고 유입과 전환',4:'주문과 매출',8:'사이트 활동'})[i]+'</h3>')
- $('form').insertAdjacentHTML('beforeend','<div class="field"><button type="button" aria-label="'+label+' 설명">'+label+icon('info')+'</button><label><input aria-label="'+label+'" inputmode="numeric" placeholder="미입력" aria-describedby="warning"><span>'+unit+'</span></label></div>')
+ $('form').insertAdjacentHTML('beforeend','<div class="field"><button type="button" aria-label="'+label+' 설명">'+label+icon('info')+'</button><label><input aria-label="'+label+'" inputmode="numeric" placeholder="미입력" aria-describedby="entryNotice warning" autocomplete="off" spellcheck="false"><span>'+unit+'</span></label></div>')
  $('form').lastChild.querySelector('button').onclick=()=>openDialog(label,'<p>'+desc+'</p><strong>단위 · '+unit+'</strong>')
 })
 const inputs=[...document.querySelectorAll('input')]
@@ -142,7 +148,7 @@ function createRevenueLab(){
  lab.innerHTML=`<style>
  #revenueLab{margin-top:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
  #revenueLab small{font-size:13px;color:var(--muted);line-height:1.6;display:block}
- #revenueLab button{font-size:13px;min-height:36px;background:#f3efff;color:#5930c3;padding:0 12px;border-radius:12px;flex-shrink:0}
+ #revenueLab button{font-size:13px;min-height:44px;padding:0 12px;border-radius:12px;flex-shrink:0}
  #revenueLab .heading{margin-bottom:6px;flex-wrap:wrap}
  #revenueLab .comparison{padding:17px;background:#f8f8fe;border-radius:16px;margin:16px 0}
  #revenueLab .pair{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}
@@ -171,6 +177,11 @@ function createRevenueLab(){
  #extras .metric:hover{border-color:var(--ink)}
  #revenueLab label{display:block;margin-top:13px}
  #revenueLab input{display:block;width:100%;height:28px;accent-color:var(--v);margin:2px 0;cursor:pointer}
+ #revenueLab button,#adLab button{background:#ffebeb;color:#ad2937;font-weight:650}
+ #revenueLab button:hover,#adLab button:hover{background:#ffdada;color:#941e2c}
+ #removeLegacy[hidden]{display:none}
+ #removeLegacy{margin-top:10px;color:#ad2937;padding:10px;background:#ffebeb;border-radius:12px;font-size:13px}
+ #editor #entryNotice{color:#53486c;font-size:14px;line-height:1.6;padding:12px;background:#f6f3ff;border-radius:12px}
  #revenueLab button:disabled{opacity:.5;cursor:default}
  </style>
  <div class="heading"><h2>매출과 광고비</h2></div>
@@ -240,7 +251,7 @@ function createAdLab(){
  panel.innerHTML=`<style>
  #adLab{margin-top:22px;container-type:inline-size;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
  #adLab .heading{flex-wrap:wrap;margin-bottom:6px}
- #adLab button{background:#f3efff;color:#5930c3;border-radius:12px;padding:0 12px;min-height:36px;font-size:13px}
+ #adLab button{border-radius:12px;padding:0 12px;min-height:44px;font-size:13px}
  #adLab small{display:block;color:var(--muted);font-size:13px;line-height:1.55}
  #adLab .ad-grid{display:grid;gap:18px;margin:18px 0 12px;align-items:start}
  #adLab .ad-list{display:grid;gap:10px}
@@ -322,8 +333,8 @@ const resetAdLab=createAdLab()
 function update(){
  resetRevenueLab()
  resetAdLab()
- $('#status').textContent=sample?'예시 데이터':mixed?'예시 수정 중':'내 데이터'
- $('#mode').textContent=sample?'내 데이터 입력 →':mixed?'예시를 비우고 시작하기':'예시 데이터 불러오기'
+ $('#status').textContent=sample?'예시 데이터':mixed?'예시 수정 중':'직접 입력'
+ $('#mode').textContent=sample?'예시 직접 입력 →':mixed?'예시를 비우고 시작하기':'예시 데이터 불러오기'
  document.querySelectorAll('.metric strong').forEach((el,i)=>{
  const value=display(result(metrics[i]),metrics[i][4])
  el.textContent=value
@@ -332,7 +343,7 @@ function update(){
  $('#warning').textContent=[[1,0],[2,1],[3,4],[6,5]].filter(([a,b])=>values[b]!==null&&values[a]>values[b]).map(([a,b])=>fields[a][0]+' 값이 '+fields[b][0]+'보다 커요. 집계 범위를 확인해 주세요.').join(' ')
  flow()
  if(typeof report==='function')report()
- try{localStorage.setItem(key,JSON.stringify({sample,mixed,values}))}catch{$('#privacy').textContent='브라우저 저장이 제한돼요. CSV로 저장해 주세요.'}
+
 }
 function refresh(){inputs.forEach((el,i)=>el.value=values[i]===null?'':format(values[i]));update()}
 refresh()
@@ -350,3 +361,14 @@ function active(){
 }
 window.addEventListener('hashchange',active)
 active()
+
+$('#dataForm').onsubmit=e=>e.preventDefault()
+window.addEventListener('pagehide',()=>{
+ if(modal.open)modal.close()
+ $('#details').replaceChildren()
+ sample=true
+ mixed=false
+ values=fields.map(f=>f[2])
+ refresh()
+})
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})

@@ -3,6 +3,8 @@
 <head>
 <meta name="google-site-verification" content="4gqcY8VKXoFV2Ivc0zIj8YERD2zuq1ypm4NwhUWCjb8" />
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>market_hub | 마케팅 데이터 분석과 실험을 돕는 AI 에이전트</title>
 <meta name="description" content="market_hub에서 광고와 매출 데이터를 분석하세요. CTR, LPV율, CVR, AOV, ROAS 자동 계산부터 챗봇을 통한 성과 해석과 A/B 테스트 가설 제안까지 무료로 체험하세요.">
@@ -38,7 +40,7 @@
 <div class="copy">
 <div class="eyebrow"><span>✦</span> AI 마케팅 에이전트</div>
 <h1>데이터를 읽고,<br>다음 실험을 제안해요</h1>
-<p>광고 클릭부터 매출까지, 숫자만 입력하세요.<br>마케팅 성과 해석과 개선 아이디어는 허브 팀이 도와드려요.</p>
+<p>광고 클릭부터 매출까지, 공개된 집계 수치나 가상 숫자만 사용하세요.<br>마케팅 성과 해석과 개선 아이디어는 허브 팀이 도와드려요.</p>
 <a class="cta" href="dashboard.html">무료로 시작하기 <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 </div>
 <div class="pals" aria-hidden="true"><div class="pal p0"><img alt="" src="assets/pal2.png" fetchpriority="high"></div><div class="pal p1"><img alt="" src="assets/pal3.png" fetchpriority="high"></div><div class="pal p2"><img alt="" src="assets/pal0.png" fetchpriority="high"></div><div class="pal p3"><img alt="" src="assets/pal1.png" fetchpriority="high"></div><div class="pal p4"><img alt="" src="assets/pal4.png" fetchpriority="high"></div></div>
@@ -56,8 +58,8 @@
 </section>
 <section id="demo" class="block">
 <div><small>LIVE DEMO</small><h2>숫자가 낯설 땐<br>팀에게 물어보세요</h2>
-<p>예시 질문을 선택해 답변을 확인하세요.<br>대시보드에서는 내 데이터로 직접 질문할 수 있어요.</p>
-<a href="dashboard.html#analysis" class="cta">내 데이터 분석하기 <span>↗</span></a></div>
+<p>예시 질문을 선택해 답변을 확인하세요.<br>대시보드에서 지표별 질문을 선택할 수 있어요.</p>
+<a href="dashboard.html#analysis" class="cta">지표 분석하기 <span>↗</span></a></div>
 <div class="demo">
 <b><img src="assets/pal3.png" alt=""><span>써니</span> <em>예시 데이터</em></b>
 <div id="question"></div><div id="answer" aria-live="polite"></div>
@@ -66,9 +68,9 @@
 </section>
 <section class="block" id="faq"><small>FAQ</small><h2>자주 묻는 질문</h2>
 <details><summary>마케팅 용어를 몰라도 쓸 수 있나요?</summary><p>아는 숫자만 입력하면 계산 가능한 지표가 나타나요. 항목 옆의 안내 아이콘은 입력값을, 지표 카드는 공식과 실제 계산 과정을 보여줘요.</p></details>
-<details><summary>허브 팀은 어떻게 분석하나요?</summary><p>기본 모드는 브라우저에서 지표를 계산하고 규칙에 따라 다음 과제를 제안해요. 대시보드의 질문하기에서 무료 AI를 연결하면 각 담당자가 현재 수치와 최근 대화를 바탕으로 실험 설계를 도와줘요. AI가 제안한 가설은 실제 데이터로 검증해 주세요.</p></details>
-<details><summary>입력한 데이터는 어디에 저장되나요?</summary><p>입력값은 브라우저에 저장돼요. 무료 AI 연결 후 질문을 보내면 입력값과 지표, 질문 및 최근 대화 최대 4쌍이 OpenRouter와 해당 모델 제공사에 전달돼요. 개인정보나 회사 기밀은 입력하지 마세요. 공용 기기에서는 사용 후 초기화해 주세요.</p></details>
-<details><summary>회원가입이나 결제가 필요한가요?</summary><p>계산과 기본 분석은 가입 없이 무료로 이용할 수 있어요. 생성형 AI 대화는 OpenRouter 계정으로 연결해요. 무료 모델만 사용하며 사용량 제한이 있어요.</p></details>
+<details><summary>허브 팀은 어떻게 분석하나요?</summary><p>이 기기에서 지표를 계산하고 정해진 규칙에 따라 실험을 제안해요. 질문은 목록에서 선택하며 외부 AI에 연결하지 않아요.</p></details>
+<details><summary>입력한 데이터는 어디에 저장되나요?</summary><p>개인정보와 사내 기밀은 입력하지 마세요. 공개된 집계값이나 가상 수치만 사용하세요. 입력값은 서버로 보내거나 자동 저장하지 않아요. CSV 저장 시 기기에 파일이 남아요. 이전 버전의 저장값은 대시보드 데이터 입력 하단에서 삭제할 수 있어요. 사이트 접속 시 호스팅 업체가 IP 주소 등의 접속 정보를 처리할 수 있어요.</p></details>
+<details><summary>회원가입이나 결제가 필요한가요?</summary><p>가입이나 결제 없이 무료로 이용할 수 있어요.</p></details>
 </section>
 <section class="end"><h2><span>첫 번째 인사이트를</span> 만나보세요</h2><a class="cta" href="dashboard.html">대시보드 열기 <span>↗</span></a></section>
 </main>
@@ -80,18 +82,7 @@
   </div>
   <a href="#faq">도움말</a>
 </footer>
-<script>
-const replies=['링크 클릭 4,200회 중 랜딩페이지 조회는 3,570회예요. 차이는 630회(15%)예요. 실제 이탈인지 추적 누락인지 먼저 확인해 보세요.','모바일 첫 화면 이미지를 압축하면 랜딩페이지 조회율이 높아질까요? 기존 버전과 압축 버전의 조회율을 비교하고 구매 전환율도 함께 확인하세요.','광고비 150만 원에 전환매출 630만 원으로 ROAS는 420%예요. 광고비 1원당 매출 4.2원으로, 순이익을 알려면 원가도 필요해요.']
-document.querySelectorAll('.choices button').forEach((btn,i)=>{
- btn.onclick=()=>{
-  document.querySelector('.demo img').src='assets/pal'+[3,3,4][i]+'.png'
-  document.querySelector('.demo span').textContent=['써니','써니','코비'][i]
-  document.getElementById('question').textContent=btn.textContent
-  document.getElementById('answer').textContent=replies[i]
- }
- if(!i)btn.click()
-})
-</script>
+<script src="demo-local.js"></script>
 <script src="assets/gsap/gsap.min.js"></script>
 <script src="assets/gsap/ScrollTrigger.min.js"></script>
 <script src="garden.js"></script>

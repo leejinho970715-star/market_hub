@@ -65,77 +65,12 @@ function report(){
 }
 $('#report select').onchange=e=>{selected=Number(e.target.value);report()}
 
-// 한국어 문자 2-gram TF-IDF 최근접 예문 분류. 사용자 질문은 저장하거나 전송하지 않는다.
-const examples=['광고 클릭률 클릭율 노출 대비 클릭 씨티알','랜딩페이지 조회율 랜딩 이탈 이탈률 로딩 어디서 빠져나가 클릭 후 조회','구매율 구매 전환율 결제율 구매가 안돼','주문 금액 객단가 평균 결제','로아스 광고수익률 광고 효율 광고비 대비 매출 광고 수익성','클릭당 비용 클릭 단가','천회 노출 비용 노출 단가','구매당 비용 전환 단가','문의율 상담 신청 문의','장바구니 추가율','방문자당 매출 방문당 매출','요약해줘 핵심 성과 분석 결과 전체 현황 성적 알려줘','개선 대책 가설 실험 추천 다음 할일 인사이트 문제 전략 어떻게 해야 해 테스트']
-const clean=s=>s.toLowerCase().replace(/[^a-z가-힣0-9]/g,'')
-function grams(s){let t=clean(s);return [...new Set(Array.from(t.slice(1),(_,i)=>t.slice(i,i+2)))]}
-const training=examples.map(grams)
-function weight(w){return 1+Math.log((training.length+1)/(1+training.filter(a=>a.includes(w)).length))}
-function lengthOf(v){return Math.sqrt(v.reduce((n,w)=>n+weight(w)**2,0))}
-function classify(q){
- const abbr=metrics.findIndex(m=>clean(q).includes(m[0].toLowerCase().replace('lpv율','lpv')))
- if(abbr>=0)return abbr
- const name=metrics.findIndex(m=>clean(q).includes(clean(m[1])))
- if(name>=0)return name
- const agent=team.findIndex(a=>q.includes(a[0]))
- if(agent>=0)return agent
- if(/클릭률|클릭율/.test(q))return 0
- if(/랜딩|이탈|로딩/.test(q))return 1
- if(/전환율|구매율|결제율/.test(q))return 2
- if(/로아스|광고\s*수익|광고\s*효율/.test(q))return 4
- if(/문의/.test(q))return 8
- if(/장바구니/.test(q))return 9
- if(/실험|가설|테스트|대책|추천|인사이트|개선|어떻게|해볼까|전략/.test(q))return 12
- if(/요약|전체|핵심|성과|결과/.test(q))return 11
- const query=grams(q)
- const scores=training.map(row=>row.filter(w=>query.includes(w)).reduce((s,w)=>s+weight(w)**2,0)/(lengthOf(row)*lengthOf(query)||1))
- const max=Math.max(...scores)
- return max>.066?scores.indexOf(max):-1
-}
-function answer(q){
- const topic=classify(q)
- if(topic===-1)return '현재 지표 해석과 실험 제안을 도와드려요. “CTR 계산법”, “랜딩 이탈”, “ROAS”, “실험 추천”처럼 질문해 보세요.'
- if(topic===11){
-  return metrics.slice(0,5).map(m=>m[0]+' '+display(result(m),m[4])).join(' · ')+'\n'+breakdown(priority()).slice(0,2).join('\n')
- }
- const i=topic===12?(selected<0?priority():selected):topic
- const data=breakdown(i)
- if(i===undefined||data.length<3)return data.join('\n')
- const m=metrics[i]
- if(/계산|공식|뜻|정의|뭐야/.test(q))return m[5]+'\n'+formula(m)+'\n'+formula(m,true)+' ≈ '+display(result(m),m[4])
- return data.map((s,j)=>sections[j]+' · '+s).join('\n\n')
-}
+
 function chat(){
- const k=owner(focusMetric()), current=team[k]
- const online=hubAI.connected,history=[]
- let speaker=k,busy=false
- openDialog('팀에게 물어보기','<section class="connect"><div><b>'+$('#status').textContent+' · '+(online?'생성형 AI':'기본 분석')+'</b><button id="connectAI">'+(online?'연결 해제':'✦ 무료 AI 연결')+'</button></div><small>'+(online?'OpenRouter 무료 모델 · 전송 시 입력값과 최근 대화가 공유돼요. 답변의 수치는 확인해 주세요.':'기본 분석은 기기에서 처리해요. 자유로운 대화는 OpenRouter 로그인 후 이용하세요.')+'</small></section><div class="messages" role="log"></div><div class="quick">'+['성과 요약','랜딩 이탈','ROAS','실험 추천'].map(t=>'<button>'+t+'</button>').join('')+'</div><form class="send"><input aria-label="질문" placeholder="예: CVR을 어떻게 높일까?" maxlength="1200" required autocomplete="off"><button class="primary">전송</button></form>')
- $('#connectAI').onclick=()=>{
-  if(online){hubAI.disconnect();chat();return}
-  openDialog('무료 AI 연결','<p>OpenRouter 계정으로 승인하면 무료 모델로만 대화해요. 요청 한도가 있으며 유료 모델로 자동 전환하지 않아요.</p><p>질문을 보낼 때마다 입력한 수치와 계산 결과, 질문 및 최근 대화 최대 4쌍이 OpenRouter와 선택된 모델 제공사에 전송돼요. 개인정보나 회사 기밀은 입력하지 마세요.</p><p>인증 키는 페이지 메모리에만 보관해요. 새로고침하면 다시 연결해야 해요. 발급한 키는 <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter 설정</a>에서 삭제할 수 있어요.</p><button class="primary" id="authorize">동의하고 OpenRouter 연결 ↗</button> <button id="back">기본 분석 유지</button>')
-  $('#back').onclick=chat
-  $('#authorize').onclick=()=>hubAI.connect().catch(()=>$('#authorize').textContent='브라우저 저장 권한을 확인하고 다시 시도하세요')
- }
- if(window.visualViewport&&!modal.dataset.viewport){
-  modal.dataset.viewport='active'
-  const viewport=window.visualViewport
-  const fitChat=()=>{
-   modal.style.setProperty('--visible-height',viewport.height+'px')
-   modal.style.setProperty('--visible-offset',viewport.offsetTop+'px')
-   modal.classList.toggle('compact',viewport.height<520)
-  }
-  viewport.addEventListener('resize',fitChat)
-  viewport.addEventListener('scroll',fitChat)
-  fitChat()
-  modal.addEventListener('close',()=>{
-   viewport.removeEventListener('resize',fitChat)
-   viewport.removeEventListener('scroll',fitChat)
-   delete modal.dataset.viewport
-   modal.classList.remove('compact')
-  },{once:true})
- }
- modal.onclose=()=>{hubAI.abort();modal.onclose=null}
- const log=$('.messages'), input=$('.send input')
+ const k=owner(focusMetric()),current=team[k]
+ const topics=['성과 요약','실험 추천',...metrics.map(m=>m[0])]
+ openDialog('팀에게 물어보기','<section class="connect"><small>질문을 선택하면 이 기기에서만 분석해요. 개인정보나 사내 기밀은 입력하지 마세요.</small></section><div class="messages" role="log"></div><div class="quick" style="flex-wrap:wrap;overflow:auto;max-height:24dvh;flex:none">'+topics.map(t=>'<button>'+t+'</button>').join('')+'</div>')
+ const log=$('.messages')
  function add(text,user=false,who=k){
   if(!user){
    const [name,role,id]=team[who]
@@ -149,32 +84,16 @@ function chat(){
   log.scrollTop=user?log.scrollHeight:el.previousElementSibling.offsetTop
  }
  add('안녕하세요! '+current[1]+' 담당 '+current[0]+'입니다. '+current[3]+' 다른 지표는 담당 친구가 답해 드려요.')
- async function send(q){
-  if(!q.trim()||busy)return
-  const t=classify(q)
-  add(q,true)
-  input.value=''
-  if(t>=0&&t<11)speaker=owner(t)
-  if(!online){add(answer(q),false,t===12?k:owner(t));return}
-  busy=true
-  const controls=[...modal.querySelectorAll('.quick button,.send button,#connectAI')]
-  controls.forEach(btn=>btn.disabled=true)
-  const pending=document.createElement('p')
-  pending.textContent=team[speaker][0]+' · 데이터를 살펴보고 있어요…'
-  log.append(pending);log.scrollTop=log.scrollHeight
-  const question={role:'user',content:q}
-  try{
-   const response=await hubAI.request(speaker,[...history,question])
-   history.push(question,{role:'assistant',content:response})
-   add(response,false,speaker)
-  }catch(err){
-   if(log.isConnected&&modal.open)add((err.name==='AbortError'?'응답 시간이 길어져 중단했어요.':err.name==='TypeError'?'네트워크 연결을 확인해 주세요.':err.message)+'\n\n기본 분석 · '+answer(q),false,speaker)
-  }finally{pending.remove();busy=false;controls.forEach(btn=>btn.disabled=false)}
- }
- $('.send').onsubmit=e=>{e.preventDefault();send(input.value)}
- document.querySelectorAll('.quick button').forEach(btn=>btn.onclick=()=>send(btn.textContent))
+ document.querySelectorAll('.quick button').forEach((btn,j)=>btn.onclick=()=>{
+  const idx=j<2?focusMetric():j-2
+  log.replaceChildren()
+  add(topics[j],true)
+  const data=breakdown(idx)
+  const summary=metrics.slice(0,5).map(m=>m[0]+' '+display(result(m),m[4])).join(' · ')
+  add(j===0?summary+'\n'+data.slice(0,2).join('\n'):data.map((s,n)=>sections[n]+' · '+s).join('\n\n'),false,owner(idx))
+ })
 }
 document.body.insertAdjacentHTML('beforeend','<button id="launcher" aria-label="허브 챗봇 열기" title="허브에게 질문하기"><img src="assets/pal0.png" alt=""></button>')
 $('#ask').onclick=$('#launcher').onclick=chat
 report()
-hubAI.resume()
+

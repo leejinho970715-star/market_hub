@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>market_hub | 마케팅 성과 대시보드 · CTR, LPV율, CVR, AOV, ROAS 계산기</title>
 <meta name="description" content="노출, 클릭, 방문, 문의, 주문, 광고비와 매출을 입력해 CTR, LPV율, CVR, AOV, ROAS를 자동 계산하세요. 계산식과 전환 흐름을 확인하고 CSV로 저장할 수 있습니다.">
@@ -20,10 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/hub.svg">
 <link rel="apple-touch-icon" href="assets/icon.png?v=hub">
-<link rel="stylesheet" href="style.css?v=responsive28">
+<link rel="stylesheet" href="style.css?v=private1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"market_hub","url":"https://markethub-beta-three.vercel.app/dashboard.html","inLanguage":"ko","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"마케팅 광고 성과 지표 계산기와 구매 전환 흐름 분석 대시보드"}</script>
 <meta name="referrer" content="no-referrer">
-<script defer src="app.js"></script><script defer src="ai.js"></script><script defer src="insights.js?v=responsive26"></script>
+<script defer src="app.js?v=private1"></script><script defer src="insights.js?v=private1"></script>
 <script defer src="assets/gsap/gsap.min.js"></script><script defer src="assets/gsap/ScrollTrigger.min.js"></script><script defer src="motion.js"></script>
 </head>
 <body id="home">
@@ -60,11 +61,11 @@
 </div>
 <section id="editor" class="box">
 <div class="heading"><h2 data-icon="edit">데이터 입력</h2><button id="reset" data-icon="reset">초기화</button></div>
-<p>같은 기간의 수치를 입력해 주세요.</p>
+<p id="entryNotice"><b>개인정보와 사내 기밀은 입력하지 마세요.</b><br>공개된 집계 수치나 가상 숫자만 사용하세요. 전화번호, 고객 ID, 비공개 실적은 입력하지 마세요.</p>
 <button id="mode"></button>
 <form id="dataForm" autocomplete="off"></form>
 <p id="warning" role="status"></p>
-<small data-icon="lock" id="privacy">브라우저에 저장돼요. AI 대화 시에만 외부로 전송돼요.</small>
+<small data-icon="lock" id="privacy">입력값은 이 화면에서만 계산해요. 새로고침하면 사라지며 CSV 저장을 누르면 기기에 파일이 남아요.</small><button hidden id="removeLegacy">이전 버전 저장값 삭제</button><small role="status" id="legacyStatus"></small>
 </section>
 <div id="analysis"><section class="insight box"><div class="heading"><h2>팀 인사이트</h2><button id="ask">질문하기 ↗</button></div><div id="agents" aria-label="담당 에이전트"></div><div id="report" aria-live="polite"></div></section>
 <section class="box">

@@ -102,13 +102,13 @@ footer>.credits+*{flex-shrink:0}
  header{gap:6px}
  .metric span{letter-spacing:-.045em}
 }
-dialog[open]:has(.send){
+dialog[open]:has(.messages){
  display:flex;flex-direction:column;max-height:calc(var(--visible-height,100dvh) - 24px);
  height:min(700px,calc(var(--visible-height,100dvh) - 24px));overflow:hidden;
  position:fixed;bottom:auto;top:calc(var(--visible-offset,0px) + max(12px,(var(--visible-height,100dvh) - 700px)/2));margin:0 auto;
 }
-dialog:has(.send) #details{display:flex;flex:1;min-height:0;flex-direction:column}
-dialog:has(.send) .heading{flex:none;margin:0 0 8px}
+dialog:has(.messages) #details{display:flex;flex:1;min-height:0;flex-direction:column}
+dialog:has(.messages) .heading{flex:none;margin:0 0 8px}
 dialog .messages{flex:1;min-height:0;height:auto;overscroll-behavior:contain}
 .messages>*{flex-shrink:0}
 .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
@@ -116,16 +116,16 @@ dialog .messages{flex:1;min-height:0;height:auto;overscroll-behavior:contain}
 .send{flex:none}
 .send input{min-height:44px}
 @media(max-width:540px){
- dialog[open]:has(.send){width:calc(100% - 16px);max-width:none;border-radius:18px;padding:13px}
+ dialog[open]:has(.messages){width:calc(100% - 16px);max-width:none;border-radius:18px;padding:13px}
  .quick{margin:8px 0;gap:5px}
  .quick button{padding:8px}
  .connect{padding:10px}
  .messages p{max-width:96%}
 }
 @media(max-height:520px){
- dialog[open]:has(.send){padding:10px 14px}
- dialog:has(.send) .heading{margin-bottom:4px}
- dialog:has(.send) h2{font-size:18px}
+ dialog[open]:has(.messages){padding:10px 14px}
+ dialog:has(.messages) .heading{margin-bottom:4px}
+ dialog:has(.messages) h2{font-size:18px}
  .connect{flex:none;margin-bottom:2px;padding:4px 10px}
  .connect small,.quick{display:none}
  .messages{gap:5px}
