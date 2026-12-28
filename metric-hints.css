@@ -1,0 +1,10 @@
+#metricHint{position:fixed;z-index:9999;box-sizing:border-box;width:min(296px,calc(100vw - 24px));padding:14px 16px;border-radius:15px;background:#242039;color:#f2f0ff;box-shadow:0 8px 28px #180d4430;font:450 14px/1.55 P,sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+#metricHint[hidden]{display:none}
+#metricHint b{display:block;margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.35;color:#d2c2ff;letter-spacing:0;word-break:normal}
+#cards .hintWord,#extras .hintWord,#adLab button.hintWord,#report button.hintWord,#details button.hintWord{position:relative;display:inline-block;color:inherit;font:inherit;letter-spacing:inherit;vertical-align:baseline;background:transparent;border:none;border-radius:4px;min-height:0;padding:0;cursor:help;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-thickness:1.5px;touch-action:manipulation}
+#cards .metric b.hintWord{font-weight:760;font-size:20px}
+#extras .metric b.hintWord{font-weight:650;font-size:17px;color:#2c2941}
+#report button.hintWord,#details button.hintWord{font-weight:650}
+#cards .hintWord:hover,#extras .hintWord:hover,#adLab button.hintWord:hover,#report button.hintWord:hover,#details button.hintWord:hover{text-decoration-style:solid}
+@media(max-width:700px){#cards .metric b.hintWord{font-size:18px}}
+@media(pointer:coarse){.hintWord::after{content:"";position:absolute;inset:-6px -4px}}
