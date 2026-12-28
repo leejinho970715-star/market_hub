@@ -30,3 +30,35 @@ header #exportPdf:disabled,
 header #exportImage:disabled { opacity: .65; cursor: wait; }
 header #exportPdf:focus-visible,
 header #exportImage:focus-visible { outline: 3px solid #7040ed; outline-offset: 2px; }
+/* 태블릿: 로고 아래에 버튼 4개를 한 줄 그리드로 배치 */
+@media (max-width: 1024px) {
+  body { overflow-x: clip; }
+  header {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: auto;
+    min-height: 0;
+    padding: 18px 0 14px;
+    gap: 12px;
+    align-items: center;
+  }
+  header .brand { grid-column: 1 / -1; margin-right: 0; justify-self: start; }
+  header .guide,
+  header #export,
+  header #exportPdf,
+  header #exportImage { width: 100%; min-width: 0; min-height: 48px; }
+  .layout, .intro, .analysis { min-width: 0; }
+  .layout img { max-width: 100%; }
+  table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  input, select, textarea { max-width: 100%; }
+}
+/* 모바일: 버튼을 2x2 그리드로 배치해 겹침과 잘림 방지 */
+@media (max-width: 640px) {
+  header { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px 0 12px; }
+  header .guide,
+  header #export,
+  header #exportPdf,
+  header #exportImage { min-height: 48px; padding: 0 6px; font-size: 14px; }
+  header #exportPdf svg,
+  header #exportImage svg { width: 17px; height: 17px; }
+}
