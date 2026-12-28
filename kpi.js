@@ -163,7 +163,7 @@
   const stats=[['총 주문 매출',won(a.sales),a.orders===null?'주문 수 미입력':format(a.orders)+'건 주문'],['총 주문 마진',won(a.margin),'광고비 차감 전'],['총 광고 지출액',won(a.spend),campaigns.length+'개 캠페인'],['전체 광고 ROAS',display(a.roas),'전환매출 '+won(a.rev)]]
   const items=mode==='캠페인'?campaigns:ads
   const peak=Math.max(100,...items.map(x=>x.roas))
-  const bars=items.map(x=>`<div class="kBar"><div class="kFlex"><span>${esc(x.name)}</span><b>${display(x.roas)}</b></div><div><i style="width:${100*x.roas/peak}%;background:${x.roas<100?'#eb805c':'#6951db'}"></i></div></div>`).join('')
+  const bars=items.map(x=>`<div class="kBar"><div class="kFlex"><span>${esc(x.name)}</span><b>${display(x.roas)}</b></div><div><i style="width:${100*x.roas/peak}%;background:${x.roas<100?'#eb805c':'#6951db'}"></i></div><small>광고비 ${won(x.spend)} · 전환매출 ${won(x.rev)}</small></div>`).join('')
   const valid=items.filter(x=>x.roas!==null)
   const top=valid[0],low=valid.at(-1)
   const notes=[top?esc(top.name)+'의 ROAS가 '+display(top.roas)+'로 가장 높아요.':'광고비와 전환매출이 모두 있어야 효율을 비교할 수 있어요.',valid.length>1?'최고와 최저의 차이는 '+format(top.roas-low.roas)+'%p예요. 최저 항목은 '+esc(low.name)+'입니다.':'같은 기간의 다른 실적을 추가하면 효율 차이를 비교할 수 있어요.',low&&low.roas<100?esc(low.name)+'의 전환매출이 광고비보다 낮아요. 구매 전환율과 광고 소재를 먼저 점검하세요.':'예산을 늘리기 전에 원가와 구매 건수도 함께 확인하세요.']
@@ -207,12 +207,13 @@
   menu.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('chosen',Boolean(i)===on))
   if(on)render()
   requestAnimationFrame(()=>{
-   if(on)window.scrollTo(0,0)
-   else if(['#editor','#analysis','#purchaseFlow'].includes(location.hash))$(location.hash).scrollIntoView()
    window.ScrollTrigger?.refresh()
+   if(on||location.hash==='#home')window.scrollTo({top:0,behavior:'instant'})
+   else if(['#editor','#analysis','#purchaseFlow'].includes(location.hash))$(location.hash).scrollIntoView({behavior:'instant'})
   })
  }
  window.addEventListener('hashchange',route)
+ window.addEventListener('load',route,{once:true})
  window.addEventListener('pagehide',()=>{
   records.length=0;clearEntry();sync();source.selectedIndex=0;filters(true)
  })
