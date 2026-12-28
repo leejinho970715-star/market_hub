@@ -133,7 +133,89 @@ function flow(){
  }
 }
 $('#basis').onchange=flow
+function createRevenueLab(){
+ const lab=document.createElement('section')
+ lab.className='box'
+ lab.id='revenueLab'
+ lab.setAttribute('aria-label','매출 시뮬레이션')
+ const dimensions=['방문자 수','방문자당 주문율','객단가']
+ lab.innerHTML=`<style>
+ #revenueLab{margin-top:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ #revenueLab small{font-size:13px;color:var(--muted);line-height:1.6;display:block}
+ #revenueLab button{font-size:13px;min-height:36px;background:#f3efff;color:#5930c3;padding:0 12px;border-radius:12px;flex-shrink:0}
+ #revenueLab .heading{margin-bottom:6px;flex-wrap:wrap}
+ #revenueLab .comparison{padding:17px;background:#f8f8fe;border-radius:16px;margin:16px 0}
+ #revenueLab .pair{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px}
+ #revenueLab b{font-size:16px}
+ #revenueLab .track{height:12px;background:#e9e9f4;border-radius:8px;margin:7px 0 15px}
+ #revenueLab .track div{height:100%;border-radius:inherit;background:#9398b8}
+ #revenueLab .comparison .track:last-child{margin-bottom:0}
+ #revenueLab .comparison .track:last-child div{background:linear-gradient(90deg,#9974ff,#6635e5)}
+ #revenueLab .forecast,#revenueLab output{color:#6033cc;font-weight:700}
+ #revenueLab .change{font-size:13px;color:#5930c3}
+ #revenueLab label{display:block;margin-top:13px}
+ #revenueLab input{display:block;width:100%;height:28px;accent-color:var(--v);margin:2px 0;cursor:pointer}
+ #revenueLab button:disabled{opacity:.5;cursor:default}
+ </style>
+ <div class="heading"><h2>매출과 광고비</h2></div>
+ <div class="actuals" style="margin:18px 0 24px;padding-bottom:8px;border-bottom:1px solid var(--line)">
+ ${[5,6,7].map((i,j)=>`<div class="pair">${fields[i][0]}<strong></strong></div><div class="track" aria-hidden="true"><div style="background:${['#7145ed','#20ac98','#ed9751'][j]}"></div></div>`).join('')}
+ </div>
+ <div class="heading"><h2>매출 시뮬레이션</h2><button type="button">기준값 복원</button></div>
+ <small>방문자 수 × 주문율 × 객단가로 예상 매출을 계산해요. 슬라이더를 움직여도 입력한 실적은 그대로예요.</small>
+ <div class="comparison">
+ <div class="pair">기준 매출<b></b></div><div class="track" aria-hidden="true"><div></div></div>
+ <div class="forecast" aria-live="polite" aria-atomic="true"><div class="pair">예상 매출<b></b></div><div class="change"></div></div>
+ <div class="track" aria-hidden="true"><div></div></div></div>
+ <div class="adjust">${dimensions.map(name=>`<label><span class="pair">${name}<output></output></span><input type="range" aria-label="${name}" min="0" max="200" value="100"></label>`).join('')}</div>
+ <small class="note"></small>`
+ $('#cards').after(lab)
+ const sliders=[...lab.querySelectorAll('input')]
+ const outputs=lab.querySelectorAll('output')
+ const [base,estimate]=lab.querySelectorAll('b')
+ const [before,after]=lab.querySelectorAll('.comparison .track div')
+ const reset=lab.querySelector('button')
+ const money=n=>format(n)+'원'
+ function draw(){
+  const orders=values[4],sales=values[5],visits=values[8]
+  const ready=orders>0&&sales>0&&visits>0
+  lab.querySelector('.adjust').hidden=!ready
+  reset.disabled=!ready
+  base.textContent=sales===null?'—':money(sales)
+  lab.querySelector('.note').textContent=ready?'각 항목은 기준의 0~200%까지 조절할 수 있어요. 주문율은 전체 주문 수를 방문자 수로 나눈 값이에요.':'데이터 입력에서 전체 주문 수, 총매출, 사이트 방문자 수를 0보다 크게 입력해 주세요.'
+  let projected=0
+  if(ready){
+   const [v,r,a]=sliders.map(s=>Number(s.value))
+   const count=Math.round(visits*v/100)
+   projected=Math.round(sales*(count/visits)*(r*a/10000))
+   const labels=[format(count)+'명',format(orders/visits*r)+'%',money(sales/orders*a/100)]
+   sliders.forEach((s,i)=>{
+    outputs[i].textContent=labels[i]
+    s.setAttribute('aria-valuetext',labels[i])
+   })
+  }
+  const diff=projected-sales
+  estimate.textContent=ready?money(projected):'—'
+  lab.querySelector('.change').textContent=ready?(diff===0?'기준과 동일':`기준 대비 ${diff>0?'+':''}${money(diff)} (${diff>0?'+':''}${format(diff/sales*100)}%)`):''
+  const max=Math.max(1,sales,projected)
+  before.style.width=sales/max*100+'%'
+  after.style.width=projected/max*100+'%'
+ }
+ function sync(){
+  const amounts=[values[5],values[6],values[7]]
+  const max=Math.max(1,...amounts)
+  lab.querySelectorAll('.actuals strong').forEach((el,i)=>el.textContent=amounts[i]===null?'—':money(amounts[i]))
+  lab.querySelectorAll('.actuals .track div').forEach((el,i)=>el.style.width=amounts[i]/max*100+'%')
+  restore()
+ }
+ function restore(){sliders.forEach(s=>s.value=100);draw()}
+ reset.onclick=restore
+ sliders.forEach(s=>s.oninput=draw)
+ return sync
+}
+const resetRevenueLab=createRevenueLab()
 function update(){
+ resetRevenueLab()
  $('#status').textContent=sample?'예시 데이터':mixed?'예시 수정 중':'내 데이터'
  $('#mode').textContent=sample?'내 데이터 입력 →':mixed?'예시를 비우고 시작하기':'예시 데이터 불러오기'
  document.querySelectorAll('.metric strong').forEach((el,i)=>{
