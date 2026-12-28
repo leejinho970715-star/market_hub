@@ -126,7 +126,7 @@ inputs.forEach((input,i)=>{
 metrics.forEach((m,i)=>{
  const el=document.createElement('button')
  el.className='metric'
- el.innerHTML=(m[6]?'<img alt="" src="assets/'+m[6]+(['eye','chat','cart'].includes(m[6])?'.svg':'.png')">':'')+'<b>'+m[0]+'</b><span>'+m[1]+'</span><strong></strong>'
+ el.innerHTML=(m[6]?'<img alt="" src="assets/'+m[6]+(['eye','chat','cart'].includes(m[6])?'.svg':'.png')+'">':'')+'<b>'+m[0]+'</b><span>'+m[1]+'</span><strong></strong>'
  el.onclick=()=>openDialog('계산법 보기',explain(i))
  $(i<5?'#cards':'#extras').append(el)
 })
