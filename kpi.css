@@ -68,3 +68,11 @@
 #kQuick:empty,#kNotice[hidden]{display:none}
 .kLive a,#kBody td a{background:#5941d8;color:white;display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:10px;font-weight:600;white-space:nowrap;text-decoration:none}
 .kLive a:hover,#kBody td a:hover{background:#4230ae}
+
+.kStats>div{container-type:inline-size;border-radius:22px;padding-top:12px}
+.kStatHead{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(13px,7.4cqi,19px);font-weight:740;letter-spacing:-.035em;word-break:keep-all}
+.kStatHead img{width:clamp(30px,25cqi,68px);height:auto;aspect-ratio:1;object-fit:contain;flex:none;filter:drop-shadow(1px 5px 4px #45338120)}
+.kStats b{margin:8px 0 6px;font-size:clamp(16px,12cqi,34px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+@container (max-width:150px){.kStatHead{font-size:12px;gap:2px;min-height:34px}.kStatHead img{width:24cqi}}
+@media(max-width:380px){.kStats>div{padding:10px;border-radius:16px}}
+@media(max-width:340px){.kStats{grid-template-columns:1fr}}

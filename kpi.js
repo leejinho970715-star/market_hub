@@ -355,7 +355,7 @@ function categoryBox(key,i,filterOnly){
   const valid=items.filter(x=>x.roas!==null)
   const top=valid[0],low=valid.at(-1)
   const notes=[top?esc(top.name)+'의 ROAS가 '+display(top.roas)+'로 가장 높아요.':'광고비와 전환매출이 모두 있어야 효율을 비교할 수 있어요.',valid.length>1?'최고와 최저의 차이는 '+format(top.roas-low.roas)+'%p예요. 최저 항목은 '+esc(low.name)+'입니다.':'같은 기간의 다른 실적을 추가하면 효율 차이를 비교할 수 있어요.',low&&low.roas<100?esc(low.name)+'의 전환매출이 광고비보다 낮아요. 구매 전환율과 광고 소재를 먼저 점검하세요.':'예산을 늘리기 전에 원가와 구매 건수도 함께 확인하세요.']
-  out.innerHTML=`<div class="kStats">${stats.map(([name,value,detail])=>'<div><span>'+name+'</span><b>'+value+'</b><small>'+detail+'</small></div>').join('')}</div>
+  out.innerHTML=`<div class="kStats">${stats.map(([name,value,detail],i)=>'<div><div class="kStatHead"><span>'+name+'</span><img alt="" width="64" height="64" src="assets/'+['bag.png','coin.png','cpm.svg','chart.png'][i]+'"></div><b>'+value+'</b><small>'+detail+'</small></div>').join('')}</div>
   <section class="box"><h2>주별 주문 매출</h2><small>월요일 시작 · 기록이 있는 주만 표시</small>${trend(weeks)}</section>
   <section class="box"><div class="kFlex"><h2>${mode}별 ROAS</h2><select id="kSwitch" aria-label="ROAS 비교 기준">${['캠페인','소재',...dimensions].map(n=>'<option '+(n===mode?'selected':'')+' value="'+n+'">'+n+'별 보기</option>').join('')}</select></div><div class="kBars">${bars}</div></section>
   <section class="box kWide"><h2>성과 요약과 다음 행동</h2>${notes.map((s,i)=>'<p class="kNote"><b>'+['성과','비교','제안'][i]+'</b>'+s+'</p>').join('')}<small>ROAS는 전환매출 합계 ÷ 광고비 합계 × 100이에요. 100% 미만은 주황색으로 표시하며, 순이익과는 달라요.</small></section>
