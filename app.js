@@ -344,7 +344,7 @@ function createAdLab(){
    const bars=chart.querySelectorAll('.ad-bar div')
    const labels=chart.querySelectorAll('strong')
    ;[base,next].forEach((v,k)=>{
-    labels[k].textContent=display(v,m[4])
+    labels[k].textContent=m[0]==='CVR'&&(k?scenario:values)[1]===0?'계산 불가':display(v,m[4])
     bars[k].style.width=(max&&v!==null?v/max*100:0)+'%'
    })
    const cost=m[4]==='원'
@@ -381,7 +381,7 @@ function update(){
  $('#status').textContent=sample?'예시 데이터':mixed?'예시 수정 중':'직접 입력'
  $('#mode').textContent=sample?'예시 직접 입력 →':mixed?'예시를 비우고 시작하기':'예시 데이터 불러오기'
  document.querySelectorAll('.metric strong').forEach((el,i)=>{
- const value=display(result(metrics[i]),metrics[i][4])
+ const value=i===2&&values[1]===0?'계산 불가':display(result(metrics[i]),metrics[i][4])
  el.textContent=value
  el.classList.toggle('long',value.length>10)
  })

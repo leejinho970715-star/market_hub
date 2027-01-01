@@ -21,6 +21,7 @@ function priority(){
 function breakdown(i){
  if(i===undefined)return ['데이터를 기다리고 있어요.','광고 노출 수와 링크 클릭 수를 입력하면 클릭률부터 분석할 수 있어요. 분모는 0보다 커야 해요.']
  const m=metrics[i],n=result(m),a=values[m[2]],b=values[m[3]]
+ if(i===2&&b===0)return ['CVR 계산 불가','클릭 수가 0이라 구매 전환율에 따른 제안을 보류합니다. 클릭 집계를 확인해 주세요.']
  if(n===null)return [m[0]+' 계산법 · '+formula(m),b===0?fields[m[3]][0]+' 값이 0이라 계산할 수 없어요.':[m[2],m[3]].filter(k=>values[k]===null).map(k=>fields[k][0]).join(', ')+' 항목을 입력해 주세요.']
  const summary=m[0]+' '+display(n,m[4])+' · '+fields[m[3]][0]+' '+format(b)+fields[m[3]][1]+' 대비 '+fields[m[2]][0]+' '+format(a)+fields[m[2]][1]
  const insight=[
@@ -89,7 +90,7 @@ function chat(){
   log.replaceChildren()
   add(topics[j],true)
   const data=breakdown(idx)
-  const summary=metrics.slice(0,5).map(m=>m[0]+' '+display(result(m),m[4])).join(' · ')
+  const summary=metrics.slice(0,5).map(m=>m[0]+' '+(m[0]==='CVR'&&values[1]===0?'계산 불가':display(result(m),m[4]))).join(' · ')
   add(j===0?summary+'\n'+data.slice(0,2).join('\n'):data.map((s,n)=>sections[n]+' · '+s).join('\n\n'),false,owner(idx))
  })
 }
